@@ -1,0 +1,200 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated estate user profile and preferences",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["estate_manager", "asisten_kepala", "asisten_afdeling", "krani_produksi"] },
+        "estateName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "region": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "estateName", "region", "createdAt", "updatedAt"]
+    },
+    "Estate": {
+      "title": "Estate",
+      "description": "Primary oil palm estate workspace configuration",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "code": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "region": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "totalHa": { "type": "number" },
+        "afdelingCount": { "type": "number" },
+        "blockCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "name", "code", "region", "totalHa", "afdelingCount", "blockCount", "createdAt", "updatedAt"]
+    },
+    "MasterBlock": {
+      "title": "MasterBlock",
+      "description": "Master palm oil plantation block registry",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "estateId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "afdeling": { "type": "string", "enum": ["AFD 1", "AFD 2", "AFD 3", "AFD 4"] },
+        "areaHa": { "type": "number" },
+        "plantingYear": { "type": "number" },
+        "palms": { "type": "number" },
+        "budgetTonHa": { "type": "number" },
+        "actualTonHa": { "type": "number" },
+        "bjr": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "estateId", "code", "afdeling", "areaHa", "plantingYear", "palms", "budgetTonHa", "actualTonHa", "bjr", "createdAt", "updatedAt"]
+    },
+    "ProductionLog": {
+      "title": "ProductionLog",
+      "description": "Fresh fruit bunch (TBS) harvest production entry",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "estateId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "year": { "type": "number" },
+        "month": { "type": "number" },
+        "afdeling": { "type": "string", "enum": ["AFD 1", "AFD 2", "AFD 3", "AFD 4"] },
+        "blockCode": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "actualTon": { "type": "number" },
+        "budgetTon": { "type": "number" },
+        "bunches": { "type": "number" },
+        "hk": { "type": "number" },
+        "akp": { "type": "number" },
+        "restanTon": { "type": "number" },
+        "rainfallMm": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "estateId", "year", "month", "afdeling", "blockCode", "actualTon", "budgetTon", "bunches", "hk", "akp", "restanTon", "rainfallMm", "createdAt", "updatedAt"]
+    },
+    "FertilizerLog": {
+      "title": "FertilizerLog",
+      "description": "Block fertilization program and actual application record",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "estateId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "year": { "type": "number" },
+        "month": { "type": "number" },
+        "afdeling": { "type": "string", "enum": ["AFD 1", "AFD 2", "AFD 3", "AFD 4"] },
+        "blockCode": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "fertilizerType": { "type": "string", "enum": ["NPK 13", "MOP", "DOLOMITE", "RP", "UREA", "HGFB"] },
+        "programTon": { "type": "number" },
+        "actualTon": { "type": "number" },
+        "rotation": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "status": { "type": "string", "enum": ["Selesai", "Sebagian", "Belum"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "estateId", "year", "month", "afdeling", "blockCode", "fertilizerType", "programTon", "actualTon", "rotation", "status", "createdAt", "updatedAt"]
+    },
+    "WorkPlan": {
+      "title": "WorkPlan",
+      "description": "RKT, RKB, or RKH plantation work plan entry",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "estateId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "planType": { "type": "string", "enum": ["RKT", "RKB", "RKH"] },
+        "year": { "type": "number" },
+        "month": { "type": "number" },
+        "date": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "afdeling": { "type": "string", "enum": ["AFD 1", "AFD 2", "AFD 3", "AFD 4", "Estate"] },
+        "activity": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "targetVolume": { "type": "number" },
+        "actualVolume": { "type": "number" },
+        "budgetRp": { "type": "number" },
+        "actualRp": { "type": "number" },
+        "status": { "type": "string", "enum": ["Terjadwal", "Berjalan", "Selesai"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "estateId", "planType", "year", "month", "date", "afdeling", "activity", "unit", "targetVolume", "actualVolume", "budgetRp", "actualRp", "status", "createdAt", "updatedAt"]
+    },
+    "OperationalLog": {
+      "title": "OperationalLog",
+      "description": "Maintenance, fleet, cost, attendance, or daily estate report entry",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "estateId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "category": { "type": "string", "enum": ["pemeliharaan", "unit", "biaya", "absensi", "laporan"] },
+        "year": { "type": "number" },
+        "month": { "type": "number" },
+        "date": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "afdeling": { "type": "string", "enum": ["AFD 1", "AFD 2", "AFD 3", "AFD 4", "Estate"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "metricLabel": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "programValue": { "type": "number" },
+        "actualValue": { "type": "number" },
+        "costRp": { "type": "number" },
+        "status": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "estateId", "category", "year", "month", "date", "afdeling", "title", "metricLabel", "programValue", "actualValue", "costRp", "status", "notes", "createdAt", "updatedAt"]
+    },
+    "EstateMember": {
+      "title": "EstateMember",
+      "description": "Role assignment within an estate",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "estateId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["Estate Manager", "Asisten Kepala", "Asisten Afdeling", "Krani Produksi"] },
+        "afdeling": { "type": "string", "enum": ["Semua AFD", "AFD 1", "AFD 2", "AFD 3", "AFD 4"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "estateId", "name", "email", "role", "afdeling", "active", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated by owner UID"
+    },
+    "/estates/{estateId}": {
+      "schema": { "$ref": "#/entities/Estate" },
+      "description": "Estate workspace documents owned by authenticated users"
+    },
+    "/estates/{estateId}/blocks/{blockId}": {
+      "schema": { "$ref": "#/entities/MasterBlock" },
+      "description": "Master plantation blocks per estate"
+    },
+    "/estates/{estateId}/productionLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ProductionLog" },
+      "description": "Harvest TBS production records per estate"
+    },
+    "/estates/{estateId}/fertilizerLogs/{logId}": {
+      "schema": { "$ref": "#/entities/FertilizerLog" },
+      "description": "Fertilization application records per estate"
+    },
+    "/estates/{estateId}/workPlans/{planId}": {
+      "schema": { "$ref": "#/entities/WorkPlan" },
+      "description": "RKT, RKB, and RKH operational plans per estate"
+    },
+    "/estates/{estateId}/operationalLogs/{logId}": {
+      "schema": { "$ref": "#/entities/OperationalLog" },
+      "description": "Maintenance, fleet, operational cost, attendance, and daily report logs"
+    },
+    "/estates/{estateId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/EstateMember" },
+      "description": "Estate team member roles and afdeling assignments"
+    }
+  }
+}

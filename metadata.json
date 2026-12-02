@@ -1,0 +1,6 @@
+{
+  "name": "Estate Administrasi — Core Estate Management",
+  "description": "Executive dashboard dan aplikasi operasional perkebunan kelapa sawit (Web & PWA) untuk pemantauan produksi TBS, pemupukan, RKT/RKB/RKH, biaya, tenaga kerja, Peta GIS, dan master blok.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

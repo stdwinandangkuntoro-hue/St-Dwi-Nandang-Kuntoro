@@ -1,0 +1,732 @@
+# BLUEPRINT EXCEL UNTUK GOOGLE AI STUDIO: Template_Master_Dasboard_EAS.xlsx
+Total Sheets: 15
+Urutan Sheet: HISTORIS PRODUKSI, PRODUKSI BLOK TAHUN INI, REKAP PRODUKSI, INPUT PERAWATAN, Piringan Manual, Piringan Chemist, Gawangan Manual, Gawangan Chemist, Lalang, Tunas, Input Data Pupuk, Data pupuk PerBlok, Rekap Bulanan Pupuk, BIAYA INTI, BIAYA PLASMA
+Auto-Detect Required Sheets: HISTORIS PRODUKSI, PRODUKSI BLOK TAHUN INI, REKAP PRODUKSI, INPUT PERAWATAN, Piringan Manual
+================================================================================
+
+## SHEET: HISTORIS PRODUKSI
+- Dimensi: 15877 baris | Sel terisi: 254032 | Total sel rumus: 34020
+- Contoh Header & Baris Data:
+  Row 1: A:'Tahun' | B:'Tahun' | C:'Bulan' | D:'Afd' | E:'Blok' | F:'Tahun Tanam' | G:'Luas (Ha)' | H:'Pokok' | I:'Topografi' | J:'Jenis Tanah' | K:'Jenis Bibit' | L:'Kg' | M:'Jjg' | N:'Bjr' | O:'Ton/Ha' | P:'Jjg/Ppk'
+  Row 2: A:2020 | B:2020 | C:'Jan' | D:'B1' | E:'O020' | F:'2011' | G:10.25 | H:1304 | I:'GELOMBANG' | J:'TANAH MINERAL' | K:'Socfin' | L:22610 | M:2579 | N:8.766964 | O:2.205854 | P:1.977761
+  Row 3: A:2020 | B:2020 | C:'Jan' | D:'B1' | E:'O021' | F:'2011' | G:14.98 | H:1904 | I:'GELOMBANG' | J:'TANAH MINERAL' | K:'Socfin' | L:21160 | M:2355 | N:8.985138 | O:1.41255 | P:1.23687
+  Row 4: A:2020 | B:2020 | C:'Jan' | D:'B1' | E:'O022' | F:'2012' | G:11.23 | H:1402 | I:'GELOMBANG' | J:'TANAH MINERAL' | K:'Socfin' | L:9750 | M:1362 | N:7.15859 | O:0.86821 | P:0.971469
+  Row 5: A:2020 | B:2020 | C:'Jan' | D:'B1' | E:'O023' | F:'2012' | G:12.78 | H:1533 | I:'GELOMBANG' | J:'TANAH MINERAL' | K:'Socfin' | L:14060 | M:1845 | N:7.620596 | O:1.100156 | P:1.203523
+  Row 6: A:2020 | B:2020 | C:'Jan' | D:'B1' | E:'O026' | F:'2012' | G:31.89 | H:3744 | I:'GELOMBANG' | J:'TANAH MINERAL' | K:'Socfin' | L:23490 | M:2907 | N:8.080495 | O:0.736595 | P:0.776442
+  Row 7: A:2020 | B:2020 | C:'Jan' | D:'B1' | E:'P018' | F:'2011' | G:18.1 | H:2434 | I:'GELOMBANG' | J:'TANAH MINERAL' | K:'Socfin' | L:28900 | M:3029 | N:9.541103 | O:1.596685 | P:1.244454
+  Row 8: A:2020 | B:2020 | C:'Jan' | D:'B1' | E:'P019' | F:'2011' | G:25.18 | H:3366 | I:'GELOMBANG' | J:'TANAH MINERAL' | K:'Socfin' | L:31970 | M:3321 | N:9.626618 | O:1.269658 | P:0.986631
+- Pola Rumus Unik (3 pola mencakup 34020 sel rumus):
+  * [Kolom N | N4538:N4601 s/d N15814:N15877 (203 blok/sel)]: =IFERROR(L4538/M4538,)
+  * [Kolom O | O4538:O4601 s/d O15814:O15877 (203 blok/sel)]: =IFERROR(L4538/G4538/1000,0)
+  * [Kolom P | P4538:P4601 s/d P15814:P15877 (203 blok/sel)]: =IFERROR(M4538/H4538,0)
+
+## SHEET: PRODUKSI BLOK TAHUN INI
+- Dimensi: 2271 baris | Sel terisi: 37817 | Total sel rumus: 0
+- Contoh Header & Baris Data:
+  Row 1: A:'Tahun' | B:'Bulan' | C:'Afd' | D:'Blok' | E:'Tahun Tanam' | F:'Luas (Ha)' | G:'Pokok' | H:'Topografi' | I:'Jenis Tanah' | J:'Jenis Bibit' | K:'Kg' | L:'Jjg' | M:'Bjr' | N:'Ton/Ha' | O:'Jjg/Ppk' | P:'Budget Kg' | Q:'Sensus Kg'
+  Row 2: A:2026 | B:'Jan' | C:'B1' | D:'O020' | E:'2011' | F:10.25 | G:1381 | H:'GELOMBANG' | I:'TANAH MINERAL' | J:'Socfin' | K:32300 | L:2244 | M:14.393939 | N:3.15122 | O:1.624909 | P:21280 | Q:12960
+  Row 3: A:2026 | B:'Jan' | C:'B1' | D:'O021' | E:'2011' | F:14.98 | G:2061 | H:'GELOMBANG' | I:'TANAH MINERAL' | J:'Socfin' | K:22800 | L:1561 | M:14.606022 | N:1.522029 | O:0.757399 | P:27850 | Q:18370
+  Row 4: A:2026 | B:'Jan' | C:'B1' | D:'O022' | E:'2012' | F:11.23 | G:1560 | H:'GELOMBANG' | I:'TANAH MINERAL' | J:'Socfin' | K:19260 | L:1403 | M:13.727726 | N:1.715049 | O:0.899359 | P:18640 | Q:17710
+  Row 5: A:2026 | B:'Jan' | C:'B1' | D:'O023' | E:'2012' | F:12.78 | G:1728 | H:'GELOMBANG' | I:'TANAH MINERAL' | J:'Socfin' | K:21730 | L:1606 | M:13.530511 | N:1.700313 | O:0.929398 | P:19390 | Q:14550
+  Row 6: A:2026 | B:'Jan' | C:'B1' | D:'O026' | E:'2012' | F:31.89 | G:3963 | H:'GELOMBANG' | I:'TANAH MINERAL' | J:'Socfin' | K:24350 | L:1903 | M:12.795586 | N:0.763562 | O:0.480192 | P:42120 | Q:35360
+  Row 7: A:2026 | B:'Jan' | C:'B1' | D:'P018' | E:'2011' | F:18.1 | G:2615 | H:'GELOMBANG' | I:'TANAH MINERAL' | J:'Socfin' | K:42490 | L:3053 | M:13.917458 | N:2.347514 | O:1.167495 | P:34670 | Q:23580
+  Row 8: A:2026 | B:'Jan' | C:'B1' | D:'P019' | E:'2011' | F:25.18 | G:3579 | H:'GELOMBANG' | I:'TANAH MINERAL' | J:'Socfin' | K:41580 | L:2869 | M:14.492855 | N:1.651311 | O:0.801621 | P:41450 | Q:29950
+- Pola Rumus: Tidak ada rumus (data murni / nilai statis)
+
+## SHEET: REKAP PRODUKSI
+- Dimensi: 48584 baris | Sel terisi: 212757 | Total sel rumus: 0
+- Merged Cells (16): H2:H3, B2:C3, D2:D3, E2:E3, F2:F3, G2:G3, W2:X2, AD2:AF2, AG2:AK2, AL2:AL3, I2:I3, J2:K2, L2:L3, M2:M3, N2:Q2 ...
+- Contoh Header & Baris Data:
+  Row 2: B:'Tanggal \n' | D:'Bulan' | E:'Tahun' | F:'Kode Kebun' | G:'Afd' | H:'TT' | I:'Seksi' | J:'Luas Panen' | L:'Estimasi % AKP' | M:'TK Panen\nTersedia\n(Orang)' | N:'HK Panen' | R:'Produksi Kebun' | W:'TBS Dikirim ke PKS' | Y:'Restan TBS di Kebun (Kg)' | AD:'Interval Panen' | AG:'Mutu Buah Panen' | AL:'Curah Hujan\n(MM)'
+  Row 3: J:'Target\n(Ha)' | K:'Aktual\n(Ha)' | N:'Bekerja \n(Hk)' | O:'Siap Borong \n(Hk)' | P:'Tidak Siap Borong \n(Hk)' | Q:'Lebih Borong \n(Hk)' | R:'Dinas\n(Jjg)' | S:'Lebih Dinas\n(Jjg)' | T:'Total Janjang\n(Jjg)' | U:'Kilogram Kebun\n(Kg)' | V:'BL \ndikutip (Kg)' | W:'Janjang\n(Jjg)' | X:'Kilogram\n(Kg)' | Y:'1 Hari' | Z:'2 Hari' | AA:'3 Hari' | AB:'>3 Hari' | AC:'Total Restan' | AD:'<=7 Hari\n(Ha)' | AE:'8 - 15 Hari\n(Ha)' | AF:'> 15 Hari\n(Ha)' | AG:'Normal [N]\n(Jjg)' | AH:'Mentah [A]\n(Jjg)' | AI:'Lewat Matang [OR]\n(Jjg)' | AJ:'Busuk [E]\n(Jjg)' ... (+1 kolom)
+  Row 5: A:'Januari' | B:46388 | C:1 | D:1 | E:2027 | F:'EAS' | G:'B1' | H:2012 | K:0 | N:0 | O:0 | P:0 | Q:0 | R:0 | S:0 | T:0 | U:0 | V:0 | W:0 | X:0 | Y:0 | Z:0 | AA:0 | AB:0 | AC:0 ... (+9 kolom)
+  Row 6: A:'Januari' | B:46389 | C:2 | D:1 | E:2027 | F:'EAS' | G:'B1' | H:2012 | K:0 | N:0 | O:0 | P:0 | Q:0 | R:0 | S:0 | T:0 | U:0 | V:0 | W:0 | X:0 | Y:0 | Z:0 | AA:0 | AB:0 | AC:0 ... (+9 kolom)
+  Row 7: A:'Januari' | B:46390 | C:3 | D:1 | E:2027 | F:'EAS' | G:'B1' | H:2012 | I:'C' | J:94.87 | K:94.84 | L:12 | M:10 | N:10 | O:10 | P:0 | Q:6 | R:1209 | S:37 | T:1246 | U:14960 | V:413 | W:1246 | X:17140 | Y:0 ... (+13 kolom)
+  Row 8: A:'Januari' | B:46391 | C:4 | D:1 | E:2027 | F:'EAS' | G:'B1' | H:2012 | K:0 | N:0 | O:0 | P:0 | Q:0 | R:0 | S:0 | T:0 | U:0 | V:0 | W:0 | X:0 | Y:0 | Z:0 | AA:0 | AB:0 | AC:0 ... (+9 kolom)
+  Row 9: A:'Januari' | B:46392 | C:5 | D:1 | E:2027 | F:'EAS' | G:'B1' | H:2012 | K:0 | N:0 | O:0 | P:0 | Q:0 | R:0 | S:0 | T:0 | U:0 | V:0 | W:0 | X:0 | Y:0 | Z:0 | AA:0 | AB:0 | AC:0 ... (+9 kolom)
+  Row 10: A:'Januari' | B:46393 | C:6 | D:1 | E:2027 | F:'EAS' | G:'B1' | H:2012 | K:0 | N:0 | O:0 | P:0 | Q:0 | R:0 | S:0 | T:0 | U:0 | V:0 | W:0 | X:0 | Y:0 | Z:0 | AA:0 | AB:0 | AC:0 ... (+9 kolom)
+- Pola Rumus: Tidak ada rumus (data murni / nilai statis)
+
+## SHEET: INPUT PERAWATAN
+- Dimensi: 5471 baris | Sel terisi: 45898 | Total sel rumus: 38256
+- Merged Cells (15): I3:I5, D3:D5, E3:E5, F3:F5, G3:G5, H3:H5, S4:T4, U4:V4, W4:X4, J3:J5, K3:L4, M3:P3, M4:N4, O4:P4, Q4:R4
+- Contoh Header & Baris Data:
+  Row 1: D:'MONITORING PERAWATAN TANAMAN TAHUN 2027 (EAS)'
+  Row 3: D:'BULAN' | E:'TANGGAL' | F:'JENIS PEKERJAAN' | G:'AFD' | H:'TT' | I:'BLOK' | J:'PRESTASI (HA)' | K:'TENAGA KERJA' | M:'PEMAKAIAN BAHAN'
+  Row 4: M:'GLIPOSAT' | O:'METIL METSULFURON' | Q:'TRIKLOPIR' | S:'PARAKUAT' | U:'MYTRON' | W:'AMONIUM GLIPHOSINAT'
+  Row 5: K:'JUMLAH (HK)' | L:'OUT PUT (HK/HA)' | M:'JUMLAH (LTR)' | N:'OUT PUT (LTR/HA)' | O:'JUMLAH (KG)' | P:'OUT PUT (KG/HA)' | Q:'JUMLAH (LTR)' | R:'OUT PUT (LTR/HA)' | S:'JUMLAH (LTR)' | T:'OUT PUT (LTR/HA)' | U:'JUMLAH (LTR)' | V:'OUT PUT (LTR/HA)' | W:'JUMLAH (LTR)' | X:'OUT PUT (LTR/HA)'
+  Row 7: AE:'JANUARI' | AG:'Weeding - Circle Chemical'
+  Row 8: AE:'FEBRUARI' | AG:'Weeding - Selective\\Avenues-Chemical'
+  Row 9: AE:'MARET' | AG:'Weeding - Lalang Chemical'
+  Row 10: AE:'APRIL' | AG:'Weeding - TPH Chemical'
+- Pola Rumus Unik (22 pola mencakup 38256 sel rumus):
+  * [Kolom L | L8:L71 s/d L7 (87 blok/sel)]: =IFERROR(K8/J8,  "")
+  * [Kolom N | N8:N71 s/d N7 (87 blok/sel)]: =IFERROR(M8/J8,  "")
+  * [Kolom P | P8:P71 s/d P7 (87 blok/sel)]: =IFERROR(O8/J8,  "")
+  * [Kolom R | R8:R71 s/d R7 (87 blok/sel)]: =IFERROR(Q8/J8,  "")
+  * [Kolom T | T8:T71 s/d T7 (87 blok/sel)]: =IFERROR(S8/J8,  "")
+  * [Kolom V | V8:V71 s/d V7 (87 blok/sel)]: =IFERROR(U8/J8,  "")
+  * [Kolom X | X8:X71 s/d X7 (87 blok/sel)]: =IFERROR(W8/J8,  "")
+  * [W5471]: =SUBTOTAL(9,W7:W5470)
+  * [J5471]: =SUBTOTAL(9,J7:J5470)
+  * [K5471]: =SUBTOTAL(9,K7:K5470)
+  * [L5471]: =K5471/$J$5471
+  * [M5471]: =SUBTOTAL(9,M7:M5470)
+  * [N5471]: =M5471/$J$5471
+  * [O5471]: =SUBTOTAL(9,O7:O5470)
+  * [P5471]: =O5471/$J$5471
+  * [Q5471]: =SUBTOTAL(9,Q7:Q5470)
+  * [R5471]: =Q5471/$J$5471
+  * [S5471]: =SUBTOTAL(9,S7:S5470)
+  * [T5471]: =S5471/$J$5471
+  * [U5471]: =SUBTOTAL(9,U7:U5470)
+  * [V5471]: =U5471/$J$5471
+  * [X5471]: =W5471/$J$5471
+
+## SHEET: Piringan Manual
+- Dimensi: 289 baris | Sel terisi: 15999 | Total sel rumus: 12692
+- Merged Cells (69): A4:BG4, A5:A8, B5:B8, C5:C8, D5:D8, E5:E8, F5:F8, G5:G8, H5:H8, I5:M5, I6:I8, J6:J8, K6:K8, L6:L8, M6:M8 ...
+- Contoh Header & Baris Data:
+  Row 1: A:'PT. ENGGANG ALAM SAWITA'
+  Row 2: A:'Enggang Estate'
+  Row 4: A:'BUDGET PIRINGAN MANUAL 2027'
+  Row 5: A:'N0' | B:'Afdeling' | C:'Blok' | D:'Tahun Tanam' | E:'Luas (Ha)' | F:'Pokok Produktif' | G:'Jenis Bibit' | H:'Topo Grafi' | I:'Budget 2027' | N:'Sebaran Bulanan ' | BJ:'Total' | BN:'Realiasasi' | BP:'Sisa Laporan'
+  Row 6: I:'% Volume ' | J:'Rotasi' | K:'Ha' | L:'Hk/Ha' | M:'HK' | N:'Januari' | R:'Februari' | V:'Maret' | Z:'April' | AD:'MEI' | AH:'Juni' | AL:'Juli' | AP:'Agustus' | AT:'September' | AX:'Oktober' | BB:'November' | BF:'Desember'
+  Row 7: N:'Prg' | P:'Real' | R:'Prg' | T:'Real' | V:'Prg' | X:'Real' | Z:'Prg' | AB:'Real' | AD:'Prg' | AF:'Real' | AH:'Prg' | AJ:'Real' | AL:'Prg' | AN:'Real' | AP:'Prg' | AR:'Real' | AT:'Prg' | AV:'Real' | AX:'Prg' | AZ:'Real' | BB:'Prg' | BD:'Real' | BF:'Prg' | BH:'Real' | BJ:'Prg' ... (+5 kolom)
+  Row 8: N:'Ha' | O:'Hk' | P:'Ha' | Q:'Hk' | R:'Ha' | S:'Hk' | T:'Ha' | U:'Hk' | V:'Ha' | W:'Hk' | X:'Ha' | Y:'Hk' | Z:'Ha' | AA:'Hk' | AB:'Ha' | AC:'Hk' | AD:'Ha' | AE:'Hk' | AF:'Ha' | AG:'Hk' | AH:'Ha' | AI:'Hk' | AJ:'Ha' | AK:'Hk' | AL:'Ha' ... (+27 kolom)
+  Row 9: A:'PIRINGAN MANUAL'
+- Pola Rumus Unik (108 pola mencakup 12692 sel rumus):
+  * [Kolom BM | BM10:BM73 s/d BM266:BM280 (3 blok/sel)]: =Q10+U10+Y10+AC10+AG10+AK10+AO10+AS10+AW10+BA10+BE10+BI10
+  * [Kolom BO | BO10:BO73 s/d BO266:BO280 (5 blok/sel)]: =IFERROR(BM10/BL10,0)
+  * [Kolom K | K11:K48 s/d K252 (9 blok/sel)]: =E11*I11*J11
+  * [Kolom M | M11:M48 s/d M10 (8 blok/sel)]: =L11*K11
+  * [Kolom O | O11:O48 s/d O10 (8 blok/sel)]: =$L11*N11
+  * [Kolom S | S11:S48 s/d S10 (8 blok/sel)]: =$L11*R11
+  * [Kolom W | W11:W48 s/d W10 (8 blok/sel)]: =$L11*V11
+  * [Kolom AA | AA11:AA48 s/d AA10 (8 blok/sel)]: =$L11*Z11
+  * [Kolom AE | AE11:AE48 s/d AE10 (8 blok/sel)]: =$L11*AD11
+  * [Kolom AI | AI11:AI48 s/d AI10 (8 blok/sel)]: =$L11*AH11
+  * [Kolom AM | AM11:AM48 s/d AM10 (8 blok/sel)]: =$L11*AL11
+  * [Kolom AQ | AQ11:AQ48 s/d AQ10 (8 blok/sel)]: =$L11*AP11
+  * [Kolom AU | AU11:AU48 s/d AU10 (8 blok/sel)]: =$L11*AT11
+  * [Kolom AY | AY11:AY48 s/d AY10 (8 blok/sel)]: =$L11*AX11
+  * [Kolom BC | BC11:BC48 s/d BC10 (8 blok/sel)]: =$L11*BB11
+  * [Kolom BG | BG11:BG48 s/d BG10 (8 blok/sel)]: =$L11*BF11
+  * [Kolom BJ | BJ11:BM74 s/d BJ10 (6 blok/sel)]: =N11+R11+V11+Z11+AD11+AH11+AL11+AP11+AT11+AX11+BB11+BF11
+  * [Kolom BN | BN11:BN74 s/d BN10 (6 blok/sel)]: =BL11/K11
+  * [Kolom BP | BP11:BQ74 s/d BP10 (6 blok/sel)]: =BJ11-BL11
+  * [Kolom A | A12:A48 s/d A263 (18 blok/sel)]: =A11+1
+  * [Kolom B | B12:B48 s/d B202 (12 blok/sel)]: =B11
+  * [Kolom I | I12:J27 s/d I263 (36 blok/sel)]: =I11
+  * [Kolom L | L12:L48 s/d L263 (28 blok/sel)]: =L11
+  * [E49:H54]: =SUMIF($D$10:$D$48,$D49,E$10:E$48)
+  * [K49:K54]: =SUMIF($D$10:$D$48,$D49,K$10:K$48)
+  * [Kolom L | L49:L55 s/d L230 (6 blok/sel)]: =IFERROR(M49/K49,0)
+  * [M49:BG54]: =SUMIF($D$10:$D$48,$D49,M$10:M$48)
+  * [BH49:BI53]: =SUMIF($D$10:$D$48,$D49,BH$10:BH$48)
+  * [AG54:BI54]: =SUMIF($D$10:$D$48,$D54,AG$10:AG$48)
+  * [Kolom F | F55:BI55 s/d F269 (7 blok/sel)]: =SUM(F49:F54)
+  * [Kolom M | M55:N55 s/d M235 (2 blok/sel)]: =SUM(M49:M54)
+  * [E86:H91]: =SUMIF($D$56:$D$85,$D86,E$56:E$85)
+  * [K86:Z91]: =SUMIF($D$56:$D$85,$D86,K$56:K$85)
+  * [AA86:BI91]: =SUMIF($D$56:$D$85,$D86,AA$56:AA$85)
+  * [M123:AB127]: =SUMIF($D$93:$D$122,$D123,M$93:M$122)
+  * [AC123:BI127]: =SUMIF($D$93:$D$122,$D123,AC$93:AC$122)
+  * [Kolom F | F124:H127 s/d F123 (2 blok/sel)]: =SUMIF($D$93:$D$122,$D124,F$93:F$122)
+  * [Kolom K | K128:N128 s/d K269:M269 (3 blok/sel)]: =SUM(K123:K127)
+  * [M163:AB167]: =SUMIF($D$129:$D$162,$D163,M$129:M$162)
+  * [AC163:BI167]: =SUMIF($D$129:$D$162,$D163,AC$129:AC$162)
+  * [Kolom F | F164:H167 s/d F163 (2 blok/sel)]: =SUMIF($D$129:$D$162,$D164,F$129:F$162)
+  * [G168:H168]: =SUM(G163:G167)
+  * [Kolom J | J168:BI168 s/d J269 (3 blok/sel)]: =SUM(J163:J167)
+  * [M196:AB199]: =SUMIF($D$169:$D$195,$D196,M$169:M$195)
+  * [AC196:BI199]: =SUMIF($D$169:$D$195,$D196,AC$169:AC$195)
+  * [Kolom F | F197:H199 s/d F196 (2 blok/sel)]: =SUMIF($D$169:$D$195,$D197,F$169:F$195)
+  * [E230:F234]: =SUMIF($D$201:$D$229,$D230,E$201:E$229)
+  * [Kolom G | G230:H234 s/d G264 (2 blok/sel)]: =SUMIF($D$236:$D$263,$D230,G$236:G$263)
+  * [M230:AB234]: =SUMIF($D$201:$D$229,$D230,M$201:M$229)
+  * [AC230:BI234]: =SUMIF($D$201:$D$229,$D230,AC$201:AC$229)
+  * [Kolom O | O235:BI235 s/d O280:BI280 (3 blok/sel)]: =SUM(O230:O234)
+  * [M264:AB268]: =SUMIF($D$236:$D$263,$D264,M$236:M$263)
+  * [AC264:BI268]: =SUMIF($D$236:$D$263,$D264,AC$236:AC$263)
+  * [Kolom F | F265:H268 s/d F264 (2 blok/sel)]: =SUMIF($D$236:$D$263,$D265,F$236:F$263)
+  * [K270:K279]: =SUMIF($D$10:$D$269,$D270,K$10:K$269)/2
+  * [M270:AB279]: =SUMIF($D$10:$D$269,$D270,M$10:M$269)/2
+  * [Kolom AC | AC270:BI277 s/d AC278:BI279 (2 blok/sel)]: =SUMIF($D$10:$D$269,$D270,AC$10:AC$269)/2
+  * [E271:E279]: =SUMIF($D$10:$D$269,D271,$E$10:$E$269)/2
+  * [Kolom F | F271:G279 s/d F270 (2 blok/sel)]: =SUMIF($D$10:$D$269,$D271,F$10:F$269)/2
+  * [BA277:BI277]: =SUMIF($D$10:$D$269,$D277,BA$10:BA$269)/2
+  ... (+48 pola rumus lainnya dengan struktur serupa)
+
+## SHEET: Piringan Chemist
+- Dimensi: 289 baris | Sel terisi: 19186 | Total sel rumus: 16002
+- Merged Cells (76): A4:BS4, A5:A8, B5:B8, C5:C8, D5:D8, E5:E8, F5:F8, G5:G8, H5:H8, I5:M5, I6:I8, J6:J8, K6:K8, L6:L8, M6:M8 ...
+- Contoh Header & Baris Data:
+  Row 1: A:'PT. ENGGANG ALAM SAWITA'
+  Row 2: A:'Enggang Estate'
+  Row 4: A:'BUDGET PIRINGAN CHEMIST 2027'
+  Row 5: A:'N0' | B:'Afd' | C:'Blok' | D:'Tahun Tanam' | E:'Luas (Ha)' | F:'Pokok Produktif' | G:'Jenis Bibit' | H:'Topo Grafi' | I:'Budget 2027' | N:'Material' | X:'Sebaran Bulanan ' | BT:'Total' | BX:'Realiasasi' | BZ:'Sisa Laporan'
+  Row 6: I:'% Volume ' | J:'Rotasi' | K:'Ha' | L:'Hk/Ha' | M:'HK' | N:'Gliphosate' | S:'Metil' | X:'Januari' | AB:'Februari' | AF:'Maret' | AJ:'April' | AN:'MEI' | AR:'Juni' | AV:'Juli' | AZ:'Agustus' | BD:'September' | BH:'Oktober' | BL:'November' | BP:'Desember'
+  Row 7: N:'Ltr/Ha/Rotasi' | O:'Ltr' | S:'Ltr/Ha/Rotasi' | T:'Kg' | X:'Prg' | Z:'Real' | AB:'Prg' | AD:'Real' | AF:'Prg' | AH:'Real' | AJ:'Prg' | AL:'Real' | AN:'Prg' | AP:'Real' | AR:'Prg' | AT:'Real' | AV:'Prg' | AX:'Real' | AZ:'Prg' | BB:'Real' | BD:'Prg' | BF:'Real' | BH:'Prg' | BJ:'Real' | BL:'Prg' ... (+9 kolom)
+  Row 8: O:'Rot 1' | P:'Rot 2' | Q:'Rot 3' | R:'Total' | T:'Rot 1' | U:'Rot 2' | V:'Rot 3' | W:'Total' | X:'Ha' | Y:'Hk' | Z:'Ha' | AA:'Hk' | AB:'Ha' | AC:'Hk' | AD:'Ha' | AE:'Hk' | AF:'Ha' | AG:'Hk' | AH:'Ha' | AI:'Hk' | AJ:'Ha' | AK:'Hk' | AL:'Ha' | AM:'Hk' | AN:'Ha' ... (+35 kolom)
+  Row 9: A:'PIRINGAN CHEMIST'
+- Pola Rumus Unik (149 pola mencakup 16002 sel rumus):
+  * [P10:Q25]: =$N$10*$E10
+  * [U10:V25]: =$S$10*$E10
+  * [Kolom BW | BW10:BW73 s/d BW266:BW280 (3 blok/sel)]: =AA10+AE10+AI10+AM10+AQ10+AU10+AY10+BC10+BG10+BK10+BO10+BS10
+  * [Kolom BY | BY10:BY73 s/d BY266:BY280 (5 blok/sel)]: =IFERROR(BW10/BV10,0)
+  * [Kolom K | K11:K48 s/d K10 (8 blok/sel)]: =E11*I11*J11
+  * [Kolom M | M11:M48 s/d M10 (8 blok/sel)]: =L11*K11
+  * [Kolom O | O11:Q26 s/d O10 (9 blok/sel)]: =$N$10*$E11
+  * [Kolom R | R11:R26 s/d R10 (8 blok/sel)]: =SUM(O11:Q11)
+  * [Kolom T | T11:V26 s/d T10 (9 blok/sel)]: =$S$10*$E11
+  * [Kolom W | W11:W26 s/d W10 (8 blok/sel)]: =SUM(T11:V11)
+  * [Kolom Y | Y11:Y48 s/d Y10 (8 blok/sel)]: =X11*$L11
+  * [Kolom AC | AC11:AC48 s/d AC10 (8 blok/sel)]: =AB11*$L11
+  * [Kolom AG | AG11:AG48 s/d AG10 (8 blok/sel)]: =AF11*$L11
+  * [Kolom AK | AK11:AK48 s/d AK10 (8 blok/sel)]: =AJ11*$L11
+  * [Kolom AO | AO11:AO48 s/d AO10 (8 blok/sel)]: =AN11*$L11
+  * [Kolom AS | AS11:AS48 s/d AS10 (8 blok/sel)]: =AR11*$L11
+  * [Kolom AW | AW11:AW48 s/d AW10 (8 blok/sel)]: =AV11*$L11
+  * [Kolom BA | BA11:BA48 s/d BA10 (8 blok/sel)]: =AZ11*$L11
+  * [Kolom BE | BE11:BE48 s/d BE10 (8 blok/sel)]: =BD11*$L11
+  * [Kolom BI | BI11:BI48 s/d BI10 (8 blok/sel)]: =BH11*$L11
+  * [Kolom BM | BM11:BM48 s/d BM10 (8 blok/sel)]: =BL11*$L11
+  * [Kolom BQ | BQ11:BQ48 s/d BQ10 (8 blok/sel)]: =BP11*$L11
+  * [Kolom BT | BT11:BW74 s/d BT10 (6 blok/sel)]: =X11+AB11+AF11+AJ11+AN11+AR11+AV11+AZ11+BD11+BH11+BL11+BP11
+  * [Kolom BX | BX11:BX74 s/d BX10 (6 blok/sel)]: =BV11/K11
+  * [Kolom BZ | BZ11:CA74 s/d BZ10 (6 blok/sel)]: =BT11-BV11
+  * [Kolom A | A12:A48 s/d A263 (18 blok/sel)]: =A11+1
+  * [Kolom I | I12:J27 s/d I262 (33 blok/sel)]: =I11
+  * [Kolom L | L12:L48 s/d L202 (24 blok/sel)]: =L11
+  * [E49:H54]: =SUMIF($D$10:$D$48,$D49,E$10:E$48)
+  * [K49:K54]: =SUMIF($D$10:$D$48,$D49,K$10:K$48)
+  * [Kolom L | L49:L55 s/d L271:L280 (4 blok/sel)]: =IFERROR(M49/K49,0)
+  * [M49:BQ54]: =SUMIF($D$10:$D$48,$D49,M$10:M$48)
+  * [O49:R54]: =SUMIF($D$10:$D$48,$D49,O$10:O$48)
+  * [Kolom T | T49:T55 s/d T280 (5 blok/sel)]: =W49/3
+  * [Kolom U | U49:V55 s/d U280:V280 (10 blok/sel)]: =T49
+  * [Kolom W | W49:W55 s/d W280 (5 blok/sel)]: =S49*K49
+  * [BR49:BS53]: =SUMIF($D$10:$D$48,$D49,BR$10:BR$48)
+  * [Kolom N | N51:N55 s/d N271 (27 blok/sel)]: =N50
+  * [Kolom S | S51:S55 s/d S271 (27 blok/sel)]: =S50
+  * [AQ54:BS54]: =SUMIF($D$10:$D$48,$D54,AQ$10:AQ$48)
+  * [Kolom F | F55:BQ55 s/d F269 (7 blok/sel)]: =SUM(F49:F54)
+  * [Kolom M | M55:X55 s/d M235 (2 blok/sel)]: =SUM(M49:M54)
+  * [Kolom O | O55:R55 s/d O280:R280 (8 blok/sel)]: =SUM(O49:O54)
+  * [Kolom BR | BR55:BS55 s/d BR200:BS200 (4 blok/sel)]: =SUM(BR49:BR54)
+  * [E86:H91]: =SUMIF($D$56:$D$85,$D86,E$56:E$85)
+  * [K86:AJ91]: =SUMIF($D$56:$D$85,$D86,K$56:K$85)
+  * [AK86:BS91]: =SUMIF($D$56:$D$85,$D86,AK$56:AK$85)
+  * [Kolom J | J95:J110 s/d J262 (24 blok/sel)]: =J94
+  * [M123:AB127]: =SUMIF($D$93:$D$122,$D123,M$93:M$122)
+  * [O123:R127]: =SUMIF($D$93:$D$122,$D123,O$93:O$122)
+  * [AC123:BS127]: =SUMIF($D$93:$D$122,$D123,AC$93:AC$122)
+  * [Kolom F | F124:H127 s/d F123 (2 blok/sel)]: =SUMIF($D$93:$D$122,$D124,F$93:F$122)
+  * [Kolom K | K128:X128 s/d K269:M269 (3 blok/sel)]: =SUM(K123:K127)
+  * [M163:AB167]: =SUMIF($D$129:$D$162,$D163,M$129:M$162)
+  * [P163:R167]: =SUMIF($D$129:$D$162,$D163,P$129:P$162)
+  * [AC163:BS167]: =SUMIF($D$129:$D$162,$D163,AC$129:AC$162)
+  * [Kolom F | F164:H167 s/d F163 (2 blok/sel)]: =SUMIF($D$129:$D$162,$D164,F$129:F$162)
+  * [G168:H168]: =SUM(G163:G167)
+  * [Kolom J | J168:BS168 s/d J269 (3 blok/sel)]: =SUM(J163:J167)
+  * [M196:AB199]: =SUMIF($D$169:$D$195,$D196,M$169:M$195)
+  ... (+89 pola rumus lainnya dengan struktur serupa)
+
+## SHEET: Gawangan Manual
+- Dimensi: 289 baris | Sel terisi: 16629 | Total sel rumus: 13869
+- Merged Cells (69): A4:BG4, A5:A8, B5:B8, C5:C8, D5:D8, E5:E8, F5:F8, G5:G8, H5:H8, I5:M5, I6:I8, J6:J8, K6:K8, L6:L8, M6:M8 ...
+- Contoh Header & Baris Data:
+  Row 1: A:'PT. ENGGANG ALAM SAWITA'
+  Row 2: A:'Enggang Estate'
+  Row 4: A:'BUDGET GAWANGAN MANUAL 2027'
+  Row 5: A:'N0' | B:'Afdeling' | C:'Blok' | D:'Tahun Tanam' | E:'Luas (Ha)' | F:'Pokok Produktif' | G:'Jenis Bibit' | H:'Topo Grafi' | I:'Budget 2027' | N:'Sebaran Bulanan ' | BJ:'Total' | BN:'Realiasasi' | BP:'Sisa Laporan'
+  Row 6: I:'% Volume ' | J:'Rotasi' | K:'Ha' | L:'Hk/Ha' | M:'HK' | N:'Januari' | R:'Februari' | V:'Maret' | Z:'April' | AD:'MEI' | AH:'Juni' | AL:'Juli' | AP:'Agustus' | AT:'September' | AX:'Oktober' | BB:'November' | BF:'Desember'
+  Row 7: N:'Prg' | P:'Real' | R:'Prg' | T:'Real' | V:'Prg' | X:'Real' | Z:'Prg' | AB:'Real' | AD:'Prg' | AF:'Real' | AH:'Prg' | AJ:'Real' | AL:'Prg' | AN:'Real' | AP:'Prg' | AR:'Real' | AT:'Prg' | AV:'Real' | AX:'Prg' | AZ:'Real' | BB:'Prg' | BD:'Real' | BF:'Prg' | BH:'Real' | BJ:'Prg' ... (+5 kolom)
+  Row 8: N:'Ha' | O:'Hk' | P:'Ha' | Q:'Hk' | R:'Ha' | S:'Hk' | T:'Ha' | U:'Hk' | V:'Ha' | W:'Hk' | X:'Ha' | Y:'Hk' | Z:'Ha' | AA:'Hk' | AB:'Ha' | AC:'Hk' | AD:'Ha' | AE:'Hk' | AF:'Ha' | AG:'Hk' | AH:'Ha' | AI:'Hk' | AJ:'Ha' | AK:'Hk' | AL:'Ha' ... (+27 kolom)
+  Row 9: A:'BTP MANUAL'
+- Pola Rumus Unik (115 pola mencakup 13869 sel rumus):
+  * [Kolom BM | BM10:BM73 s/d BM266:BM280 (3 blok/sel)]: =Q10+U10+Y10+AC10+AG10+AK10+AO10+AS10+AW10+BA10+BE10+BI10
+  * [Kolom BO | BO10:BO73 s/d BO266:BO280 (5 blok/sel)]: =IFERROR(BM10/BL10,0)
+  * [Kolom K | K11:K48 s/d K10 (8 blok/sel)]: =E11*I11*J11
+  * [Kolom M | M11:M48 s/d M10 (8 blok/sel)]: =L11*K11
+  * [Kolom O | O11:O48 s/d O10 (8 blok/sel)]: =N11*$L11
+  * [Kolom S | S11:S48 s/d S10 (8 blok/sel)]: =R11*$L11
+  * [Kolom W | W11:W48 s/d W10 (8 blok/sel)]: =V11*$L11
+  * [Kolom AA | AA11:AA48 s/d AA10 (8 blok/sel)]: =Z11*$L11
+  * [Kolom AE | AE11:AE48 s/d AE10 (8 blok/sel)]: =AD11*$L11
+  * [Kolom AI | AI11:AI48 s/d AI10 (8 blok/sel)]: =AH11*$L11
+  * [Kolom AM | AM11:AM48 s/d AM10 (8 blok/sel)]: =AL11*$L11
+  * [Kolom AQ | AQ11:AQ48 s/d AQ10 (8 blok/sel)]: =AP11*$L11
+  * [Kolom AU | AU11:AU48 s/d AU10 (8 blok/sel)]: =AT11*$L11
+  * [Kolom AY | AY11:AY48 s/d AY10 (8 blok/sel)]: =AX11*$L11
+  * [Kolom BC | BC11:BC48 s/d BC10 (8 blok/sel)]: =BB11*$L11
+  * [Kolom BG | BG11:BG48 s/d BG10 (8 blok/sel)]: =BF11*$L11
+  * [Kolom BJ | BJ11:BM74 s/d BJ10 (6 blok/sel)]: =N11+R11+V11+Z11+AD11+AH11+AL11+AP11+AT11+AX11+BB11+BF11
+  * [Kolom BN | BN11:BN74 s/d BN10 (6 blok/sel)]: =BL11/K11
+  * [Kolom BP | BP11:BQ74 s/d BP10 (6 blok/sel)]: =BJ11-BL11
+  * [Kolom A | A12:A48 s/d A263 (18 blok/sel)]: =A11+1
+  * [Kolom I | I12:J27 s/d I263 (36 blok/sel)]: =I11
+  * [Kolom L | L12:L48 s/d L202 (24 blok/sel)]: =L11
+  * [E49:H54]: =SUMIF($D$10:$D$48,$D49,E$10:E$48)
+  * [K49:K54]: =SUMIF($D$10:$D$48,$D49,K$10:K$48)
+  * [Kolom L | L49:L55 s/d L163:L200 (3 blok/sel)]: =IFERROR(M49/K49,0)
+  * [M49:BG54]: =SUMIF($D$10:$D$48,$D49,M$10:M$48)
+  * [BH49:BI53]: =SUMIF($D$10:$D$48,$D49,BH$10:BH$48)
+  * [AG54:BI54]: =SUMIF($D$10:$D$48,$D54,AG$10:AG$48)
+  * [Kolom F | F55:BI55 s/d F269 (7 blok/sel)]: =SUM(F49:F54)
+  * [Kolom M | M55:N55 s/d M235 (2 blok/sel)]: =SUM(M49:M54)
+  * [E86:H91]: =SUMIF($D$56:$D$85,$D86,E$56:E$85)
+  * [K86:Z91]: =SUMIF($D$56:$D$85,$D86,K$56:K$85)
+  * [AA86:BI91]: =SUMIF($D$56:$D$85,$D86,AA$56:AA$85)
+  * [M123:AB127]: =SUMIF($D$93:$D$122,$D123,M$93:M$122)
+  * [AC123:BI127]: =SUMIF($D$93:$D$122,$D123,AC$93:AC$122)
+  * [Kolom F | F124:H127 s/d F123 (2 blok/sel)]: =SUMIF($D$93:$D$122,$D124,F$93:F$122)
+  * [Kolom K | K128:N128 s/d K269:M269 (3 blok/sel)]: =SUM(K123:K127)
+  * [M163:AB167]: =SUMIF($D$129:$D$162,$D163,M$129:M$162)
+  * [AC163:BI167]: =SUMIF($D$129:$D$162,$D163,AC$129:AC$162)
+  * [Kolom F | F164:H167 s/d F163 (2 blok/sel)]: =SUMIF($D$129:$D$162,$D164,F$129:F$162)
+  * [G168:H168]: =SUM(G163:G167)
+  * [Kolom J | J168:BI168 s/d J269 (3 blok/sel)]: =SUM(J163:J167)
+  * [M196:AB199]: =SUMIF($D$169:$D$195,$D196,M$169:M$195)
+  * [AC196:BI199]: =SUMIF($D$169:$D$195,$D196,AC$169:AC$195)
+  * [Kolom F | F197:H199 s/d F196 (2 blok/sel)]: =SUMIF($D$169:$D$195,$D197,F$169:F$195)
+  * [E230:F234]: =SUMIF($D$201:$D$229,$D230,E$201:E$229)
+  * [Kolom G | G230:H234 s/d G264 (2 blok/sel)]: =SUMIF($D$236:$D$263,$D230,G$236:G$263)
+  * [M230:AB234]: =SUMIF($D$201:$D$229,$D230,M$201:M$229)
+  * [AC230:BI234]: =SUMIF($D$201:$D$229,$D230,AC$201:AC$229)
+  * [Kolom O | O235:BI235 s/d O280:BI280 (3 blok/sel)]: =SUM(O230:O234)
+  * [M264:AB268]: =SUMIF($D$236:$D$263,$D264,M$236:M$263)
+  * [AC264:BI268]: =SUMIF($D$236:$D$263,$D264,AC$236:AC$263)
+  * [Kolom F | F265:H268 s/d F264 (2 blok/sel)]: =SUMIF($D$236:$D$263,$D265,F$236:F$263)
+  * [K270:K279]: =SUMIF($D$10:$D$269,$D270,K$10:K$269)/2
+  * [M270:AB279]: =SUMIF($D$10:$D$269,$D270,M$10:M$269)/2
+  * [Kolom AC | AC270:BI277 s/d AC278:BI279 (2 blok/sel)]: =SUMIF($D$10:$D$269,$D270,AC$10:AC$269)/2
+  * [E271:E279]: =SUMIF($D$10:$D$269,D271,$E$10:$E$269)/2
+  * [Kolom F | F271:H279 s/d F270 (2 blok/sel)]: =SUMIF($D$10:$D$269,$D271,F$10:F$269)/2
+  * [BA277:BI277]: =SUMIF($D$10:$D$269,$D277,BA$10:BA$269)/2
+  * [Kolom E | E280:M280 s/d E269 (8 blok/sel)]: =SUM(E270:E279)
+  ... (+55 pola rumus lainnya dengan struktur serupa)
+
+## SHEET: Gawangan Chemist
+- Dimensi: 289 baris | Sel terisi: 18268 | Total sel rumus: 15442
+- Merged Cells (73): A4:BM4, A5:A8, B5:B8, C5:C8, D5:D8, E5:E8, F5:F8, G5:G8, H5:H8, I5:M5, X7:Y7, AR6:AU6, T6:W6, X6:AA6, AB6:AE6 ...
+- Contoh Header & Baris Data:
+  Row 1: A:'PT. ENGGANG ALAM SAWITA'
+  Row 2: A:'Enggang Estate'
+  Row 4: A:'BUDGET GAWANGAN CHEMIST 2027'
+  Row 5: A:'N0' | B:'Afdeling' | C:'Blok' | D:'Tahun Tanam' | E:'Luas (Ha)' | F:'Pokok Produktif' | G:'Jenis Bibit' | H:'Topo Grafi' | I:'Budget 2027' | N:'Material' | T:'Sebaran Bulanan' | BP:'Total' | BT:'Realiasasi' | BV:'Sisa Laporan'
+  Row 6: I:'% Volume ' | J:'Rotasi' | K:'Ha' | L:'Hk/Ha' | M:'HK' | T:'Januari' | X:'Februari' | AB:'Maret' | AF:'April' | AJ:'MEI' | AN:'Juni' | AR:'Juli' | AV:'Agustus' | AZ:'September' | BD:'Oktober' | BH:'November' | BL:'Desember'
+  Row 7: N:'Triklopir' | P:'Parakuat' | R:'Metil' | T:'Prg' | V:'Real' | X:'Prg' | Z:'Real' | AB:'Prg' | AD:'Real' | AF:'Prg' | AH:'Real' | AJ:'Prg' | AL:'Real' | AN:'Prg' | AP:'Real' | AR:'Prg' | AT:'Real' | AV:'Prg' | AX:'Real' | AZ:'Prg' | BB:'Real' | BD:'Prg' | BF:'Real' | BH:'Prg' | BJ:'Real' ... (+8 kolom)
+  Row 8: N:'Ltr/Ha' | O:'Ltr' | P:'Ltr/Ha' | Q:'Ltr' | R:'Ltr/Ha' | S:'Kg' | T:'Ha' | U:'Hk' | V:'Ha' | W:'Hk' | X:'Ha' | Y:'Hk' | Z:'Ha' | AA:'Hk' | AB:'Ha' | AC:'Hk' | AD:'Ha' | AE:'Hk' | AF:'Ha' | AG:'Hk' | AH:'Ha' | AI:'Hk' | AJ:'Ha' | AK:'Hk' | AL:'Ha' ... (+33 kolom)
+  Row 9: A:'BTP CHEMIST'
+- Pola Rumus Unik (123 pola mencakup 15442 sel rumus):
+  * [Kolom BS | BS10:BS73 s/d BS266:BS280 (3 blok/sel)]: =W10+AA10+AE10+AI10+AM10+AQ10+AU10+AY10+BC10+BG10+BK10+BO10
+  * [Kolom BU | BU10:BU73 s/d BU266:BU280 (5 blok/sel)]: =IFERROR(BS10/BR10,0)
+  * [Kolom J | J11:J26 s/d J10 (5 blok/sel)]: =+K11/E11
+  * [Kolom K | K11:K48 s/d K10 (8 blok/sel)]: =+T11+X11+AB11+AF11+AJ11+AN11+AR11+AV11+AZ11+BD11+BH11+BL11
+  * [Kolom M | M11:M48 s/d M10 (8 blok/sel)]: =L11*K11
+  * [Kolom O | O11:O74 s/d O10 (6 blok/sel)]: =N11*K11
+  * [Kolom Q | Q11:Q74 s/d Q10 (6 blok/sel)]: =K11*P11
+  * [Kolom S | S11:S74 s/d S10 (6 blok/sel)]: =K11*R11
+  * [Kolom U | U11:U48 s/d U10 (8 blok/sel)]: =$L11*T11
+  * [Kolom Y | Y11:Y48 s/d Y10 (8 blok/sel)]: =$L11*X11
+  * [Kolom AC | AC11:AC48 s/d AC10 (8 blok/sel)]: =$L11*AB11
+  * [Kolom AG | AG11:AG48 s/d AG10 (8 blok/sel)]: =$L11*AF11
+  * [Kolom AK | AK11:AK48 s/d AK10 (8 blok/sel)]: =$L11*AJ11
+  * [Kolom AO | AO11:AO48 s/d AO10 (8 blok/sel)]: =$L11*AN11
+  * [Kolom AS | AS11:AS48 s/d AS10 (8 blok/sel)]: =$L11*AR11
+  * [Kolom AW | AW11:AW48 s/d AW10 (8 blok/sel)]: =$L11*AV11
+  * [Kolom BA | BA11:BA48 s/d BA10 (8 blok/sel)]: =$L11*AZ11
+  * [Kolom BE | BE11:BE48 s/d BE10 (8 blok/sel)]: =$L11*BD11
+  * [Kolom BI | BI11:BI48 s/d BI10 (8 blok/sel)]: =$L11*BH11
+  * [Kolom BM | BM11:BM48 s/d BM10 (8 blok/sel)]: =$L11*BL11
+  * [Kolom BP | BP11:BS74 s/d BP10 (6 blok/sel)]: =T11+X11+AB11+AF11+AJ11+AN11+AR11+AV11+AZ11+BD11+BH11+BL11
+  * [Kolom BT | BT11:BT74 s/d BT10 (6 blok/sel)]: =BR11/Q11
+  * [Kolom BV | BV11:BW74 s/d BV10 (6 blok/sel)]: =BP11-BR11
+  * [Kolom A | A12:A48 s/d A263 (18 blok/sel)]: =A11+1
+  * [Kolom I | I12:I48 s/d I263 (28 blok/sel)]: =I11
+  * [Kolom L | L12:L48 s/d L57 (9 blok/sel)]: =L11
+  * [Kolom N | N12:R48 s/d N124 (15 blok/sel)]: =N11
+  * [Kolom J | J28:J48 s/d J27 (8 blok/sel)]: =IFERROR(K28/E28,  "")
+  * [E49:H54]: =SUMIF($D$10:$D$48,$D49,E$10:E$48)
+  * [K49:K54]: =SUMIF($D$10:$D$48,$D49,K$10:K$48)
+  * [Kolom L | L49:L55 s/d L230 (6 blok/sel)]: =IFERROR(M49/K49,0)
+  * [M49:BM54]: =SUMIF($D$10:$D$48,$D49,M$10:M$48)
+  * [BN49:BO53]: =SUMIF($D$10:$D$48,$D49,BN$10:BN$48)
+  * [AM54:BO54]: =SUMIF($D$10:$D$48,$D54,AM$10:AM$48)
+  * [Kolom F | F55:BO55 s/d F269 (7 blok/sel)]: =SUM(F49:F54)
+  * [Kolom M | M55:T55 s/d M235 (2 blok/sel)]: =SUM(M49:M54)
+  * [E86:H91]: =SUMIF($D$56:$D$85,$D86,E$56:E$85)
+  * [K86:AF91]: =SUMIF($D$56:$D$85,$D86,K$56:K$85)
+  * [AG86:BO91]: =SUMIF($D$56:$D$85,$D86,AG$56:AG$85)
+  * [M123:AB127]: =SUMIF($D$93:$D$122,$D123,M$93:M$122)
+  * [AC123:BO127]: =SUMIF($D$93:$D$122,$D123,AC$93:AC$122)
+  * [Kolom F | F124:H127 s/d F123 (2 blok/sel)]: =SUMIF($D$93:$D$122,$D124,F$93:F$122)
+  * [Kolom K | K128:T128 s/d K269:M269 (3 blok/sel)]: =SUM(K123:K127)
+  * [M163:AB167]: =SUMIF($D$129:$D$162,$D163,M$129:M$162)
+  * [AC163:BO167]: =SUMIF($D$129:$D$162,$D163,AC$129:AC$162)
+  * [Kolom F | F164:H167 s/d F163 (2 blok/sel)]: =SUMIF($D$129:$D$162,$D164,F$129:F$162)
+  * [G168:H168]: =SUM(G163:G167)
+  * [Kolom J | J168:BO168 s/d J269 (3 blok/sel)]: =SUM(J163:J167)
+  * [M196:AB199]: =SUMIF($D$169:$D$195,$D196,M$169:M$195)
+  * [AC196:BO199]: =SUMIF($D$169:$D$195,$D196,AC$169:AC$195)
+  * [Kolom F | F197:H199 s/d F196 (2 blok/sel)]: =SUMIF($D$169:$D$195,$D197,F$169:F$195)
+  * [E230:F234]: =SUMIF($D$201:$D$229,$D230,E$201:E$229)
+  * [Kolom G | G230:H234 s/d G264 (2 blok/sel)]: =SUMIF($D$236:$D$263,$D230,G$236:G$263)
+  * [M230:AB234]: =SUMIF($D$201:$D$229,$D230,M$201:M$229)
+  * [AC230:BO234]: =SUMIF($D$201:$D$229,$D230,AC$201:AC$229)
+  * [Kolom U | U235:BO235 s/d U280:BO280 (3 blok/sel)]: =SUM(U230:U234)
+  * [T264:AI268]: =SUMIF($D$236:$D$263,$D264,T$236:T$263)
+  * [AJ264:BO268]: =SUMIF($D$236:$D$263,$D264,AJ$236:AJ$263)
+  * [Kolom F | F265:H268 s/d F264 (2 blok/sel)]: =SUMIF($D$236:$D$263,$D265,F$236:F$263)
+  * [K270:K279]: =SUMIF($D$10:$D$269,$D270,K$10:K$269)/2
+  ... (+63 pola rumus lainnya dengan struktur serupa)
+
+## SHEET: Lalang
+- Dimensi: 289 baris | Sel terisi: 16629 | Total sel rumus: 13759
+- Merged Cells (69): A4:BG4, A5:A8, B5:B8, C5:C8, D5:D8, E5:E8, F5:F8, G5:G8, H5:H8, I5:M5, I6:I8, J6:J8, K6:K8, L6:L8, M6:M8 ...
+- Contoh Header & Baris Data:
+  Row 1: A:'PT. ENGGANG ALAM SAWITA'
+  Row 2: A:'Enggang Estate'
+  Row 4: A:'BUDGET LALANG 2027'
+  Row 5: A:'N0' | B:'Afdeling' | C:'Blok' | D:'Tahun Tanam' | E:'Luas (Ha)' | F:'Pokok Produktif' | G:'Jenis Bibit' | H:'Topo Grafi' | I:'Budget 2027' | N:'Sebaran Bulanan ' | BJ:'Total' | BN:'Realiasasi' | BP:'Sisa Laporan'
+  Row 6: I:'% Volume ' | J:'Rotasi' | K:'Ha' | L:'Hk/Ha' | M:'HK' | N:'Januari' | R:'Februari' | V:'Maret' | Z:'April' | AD:'MEI' | AH:'Juni' | AL:'Juli' | AP:'Agustus' | AT:'September' | AX:'Oktober' | BB:'November' | BF:'Desember'
+  Row 7: N:'Prg' | P:'Real' | R:'Prg' | T:'Real' | V:'Prg' | X:'Real' | Z:'Prg' | AB:'Real' | AD:'Prg' | AF:'Real' | AH:'Prg' | AJ:'Real' | AL:'Prg' | AN:'Real' | AP:'Prg' | AR:'Real' | AT:'Prg' | AV:'Real' | AX:'Prg' | AZ:'Real' | BB:'Prg' | BD:'Real' | BF:'Prg' | BH:'Real' | BJ:'Prg' ... (+5 kolom)
+  Row 8: N:'Ha' | O:'Hk' | P:'Ha' | Q:'Hk' | R:'Ha' | S:'Hk' | T:'Ha' | U:'Hk' | V:'Ha' | W:'Hk' | X:'Ha' | Y:'Hk' | Z:'Ha' | AA:'Hk' | AB:'Ha' | AC:'Hk' | AD:'Ha' | AE:'Hk' | AF:'Ha' | AG:'Hk' | AH:'Ha' | AI:'Hk' | AJ:'Ha' | AK:'Hk' | AL:'Ha' ... (+27 kolom)
+  Row 9: A:'PENGENDALIAN LALANG'
+- Pola Rumus Unik (114 pola mencakup 13759 sel rumus):
+  * [Kolom BM | BM10:BM73 s/d BM266:BM280 (3 blok/sel)]: =Q10+U10+Y10+AC10+AG10+AK10+AO10+AS10+AW10+BA10+BE10+BI10
+  * [Kolom BO | BO10:BO73 s/d BO266:BO280 (5 blok/sel)]: =IFERROR(BM10/BL10,0)
+  * [Kolom K | K11:K48 s/d K10 (8 blok/sel)]: =+N11+R11+V11+Z11+AD11+AH11+AL11+AP11+AT11+AX11+BB11+BF11
+  * [Kolom M | M11:M48 s/d M10 (8 blok/sel)]: =L11*K11
+  * [Kolom O | O11:O48 s/d O10 (8 blok/sel)]: =N11*$L11
+  * [Kolom S | S11:S48 s/d S10 (8 blok/sel)]: =R11*$L11
+  * [Kolom W | W11:W48 s/d W10 (8 blok/sel)]: =V11*$L11
+  * [Kolom AA | AA11:AA48 s/d AA10 (8 blok/sel)]: =Z11*$L11
+  * [Kolom AE | AE11:AE48 s/d AE10 (8 blok/sel)]: =AD11*$L11
+  * [Kolom AI | AI11:AI48 s/d AI10 (8 blok/sel)]: =AH11*$L11
+  * [Kolom AM | AM11:AM48 s/d AM10 (8 blok/sel)]: =AL11*$L11
+  * [Kolom AQ | AQ11:AQ48 s/d AQ10 (8 blok/sel)]: =AP11*$L11
+  * [Kolom AU | AU11:AU48 s/d AU10 (8 blok/sel)]: =AT11*$L11
+  * [Kolom AY | AY11:AY48 s/d AY10 (8 blok/sel)]: =AX11*$L11
+  * [Kolom BC | BC11:BC48 s/d BC10 (8 blok/sel)]: =BB11*$L11
+  * [Kolom BG | BG11:BG48 s/d BG10 (8 blok/sel)]: =BF11*$L11
+  * [Kolom BJ | BJ11:BM74 s/d BJ10 (6 blok/sel)]: =N11+R11+V11+Z11+AD11+AH11+AL11+AP11+AT11+AX11+BB11+BF11
+  * [Kolom BN | BN11:BN74 s/d BN10 (6 blok/sel)]: =BL11/K11
+  * [Kolom BP | BP11:BQ74 s/d BP10 (6 blok/sel)]: =BJ11-BL11
+  * [Kolom A | A12:A48 s/d A263 (18 blok/sel)]: =A11+1
+  * [Kolom I | I12:J27 s/d I263 (36 blok/sel)]: =I11
+  * [Kolom L | L12:L48 s/d L130 (11 blok/sel)]: =L11
+  * [E49:H54]: =SUMIF($D$10:$D$48,$D49,E$10:E$48)
+  * [K49:K54]: =SUMIF($D$10:$D$48,$D49,K$10:K$48)
+  * [Kolom L | L49:L55 s/d L230 (6 blok/sel)]: =IFERROR(M49/K49,0)
+  * [M49:BG54]: =SUMIF($D$10:$D$48,$D49,M$10:M$48)
+  * [BH49:BI53]: =SUMIF($D$10:$D$48,$D49,BH$10:BH$48)
+  * [AG54:BI54]: =SUMIF($D$10:$D$48,$D54,AG$10:AG$48)
+  * [Kolom F | F55:BI55 s/d F269 (7 blok/sel)]: =SUM(F49:F54)
+  * [Kolom M | M55:N55 s/d M235 (2 blok/sel)]: =SUM(M49:M54)
+  * [E86:H91]: =SUMIF($D$56:$D$85,$D86,E$56:E$85)
+  * [K86:Z91]: =SUMIF($D$56:$D$85,$D86,K$56:K$85)
+  * [AA86:BI91]: =SUMIF($D$56:$D$85,$D86,AA$56:AA$85)
+  * [M123:AB127]: =SUMIF($D$93:$D$122,$D123,M$93:M$122)
+  * [AC123:BI127]: =SUMIF($D$93:$D$122,$D123,AC$93:AC$122)
+  * [Kolom F | F124:H127 s/d F123 (2 blok/sel)]: =SUMIF($D$93:$D$122,$D124,F$93:F$122)
+  * [Kolom K | K128:N128 s/d K269:M269 (3 blok/sel)]: =SUM(K123:K127)
+  * [M163:AB167]: =SUMIF($D$129:$D$162,$D163,M$129:M$162)
+  * [AC163:BI167]: =SUMIF($D$129:$D$162,$D163,AC$129:AC$162)
+  * [Kolom F | F164:H167 s/d F163 (2 blok/sel)]: =SUMIF($D$129:$D$162,$D164,F$129:F$162)
+  * [G168:H168]: =SUM(G163:G167)
+  * [Kolom J | J168:BI168 s/d J269 (3 blok/sel)]: =SUM(J163:J167)
+  * [M196:AB199]: =SUMIF($D$169:$D$195,$D196,M$169:M$195)
+  * [AC196:BI199]: =SUMIF($D$169:$D$195,$D196,AC$169:AC$195)
+  * [Kolom F | F197:H199 s/d F196 (2 blok/sel)]: =SUMIF($D$169:$D$195,$D197,F$169:F$195)
+  * [E230:F234]: =SUMIF($D$201:$D$229,$D230,E$201:E$229)
+  * [Kolom G | G230:H234 s/d G264 (2 blok/sel)]: =SUMIF($D$236:$D$263,$D230,G$236:G$263)
+  * [M230:AB234]: =SUMIF($D$201:$D$229,$D230,M$201:M$229)
+  * [AC230:BI234]: =SUMIF($D$201:$D$229,$D230,AC$201:AC$229)
+  * [Kolom O | O235:BI235 s/d O280:BI280 (3 blok/sel)]: =SUM(O230:O234)
+  * [M264:AB268]: =SUMIF($D$236:$D$263,$D264,M$236:M$263)
+  * [AC264:BI268]: =SUMIF($D$236:$D$263,$D264,AC$236:AC$263)
+  * [Kolom F | F265:H268 s/d F264 (2 blok/sel)]: =SUMIF($D$236:$D$263,$D265,F$236:F$263)
+  * [K270:K279]: =SUMIF($D$10:$D$269,$D270,K$10:K$269)/2
+  * [M270:AB279]: =SUMIF($D$10:$D$269,$D270,M$10:M$269)/2
+  * [Kolom AC | AC270:BI277 s/d AC278:BI279 (2 blok/sel)]: =SUMIF($D$10:$D$269,$D270,AC$10:AC$269)/2
+  * [E271:E279]: =SUMIF($D$10:$D$269,D271,$E$10:$E$269)/2
+  * [Kolom F | F271:H279 s/d F270 (2 blok/sel)]: =SUMIF($D$10:$D$269,$D271,F$10:F$269)/2
+  * [BA277:BI277]: =SUMIF($D$10:$D$269,$D277,BA$10:BA$269)/2
+  * [Kolom E | E280:M280 s/d E269 (8 blok/sel)]: =SUM(E270:E279)
+  ... (+54 pola rumus lainnya dengan struktur serupa)
+
+## SHEET: Tunas
+- Dimensi: 289 baris | Sel terisi: 16669 | Total sel rumus: 13671
+- Merged Cells (69): A4:BI4, A5:A8, B5:B8, C5:C8, D5:D8, E5:E8, F5:F8, G5:G8, H5:H8, I5:M5, I6:I8, J6:J8, K6:K8, L6:L8, M6:M8 ...
+- Contoh Header & Baris Data:
+  Row 1: A:'PT. ENGGANG ALAM SAWITA'
+  Row 2: A:'Enggang Estate'
+  Row 4: A:'BUDGET TUNAS 2027'
+  Row 5: A:'N0' | B:'Afdeling' | C:'Blok' | D:'Tahun Tanam' | E:'Luas (Ha)' | F:'Pokok Produktif' | G:'Jenis Bibit' | H:'Topo Grafi' | I:'Budget 2027' | N:'Sebaran Bulanan ' | BJ:'Total' | BN:'Realiasasi' | BP:'Sisa Laporan'
+  Row 6: I:'% Volume ' | J:'Rotasi' | K:'Ha' | L:'Hk/Ha' | M:'HK' | N:'Januari' | R:'Februari' | V:'Maret' | Z:'April' | AD:'MEI' | AH:'Juni' | AL:'Juli' | AP:'Agustus' | AT:'September' | AX:'Oktober' | BB:'November' | BF:'Desember'
+  Row 7: N:'Prg' | P:'Real' | R:'Prg' | T:'Real' | V:'Prg' | X:'Real' | Z:'Prg' | AB:'Real' | AD:'Prg' | AF:'Real' | AH:'Prg' | AJ:'Real' | AL:'Prg' | AN:'Real' | AP:'Prg' | AR:'Real' | AT:'Prg' | AV:'Real' | AX:'Prg' | AZ:'Real' | BB:'Prg' | BD:'Real' | BF:'Prg' | BH:'Real' | BJ:'Prg' ... (+5 kolom)
+  Row 8: N:'Ha' | O:'Hk' | P:'Ha' | Q:'Hk' | R:'Ha' | S:'Hk' | T:'Ha' | U:'Hk' | V:'Ha' | W:'Hk' | X:'Ha' | Y:'Hk' | Z:'Ha' | AA:'Hk' | AB:'Ha' | AC:'Hk' | AD:'Ha' | AE:'Hk' | AF:'Ha' | AG:'Hk' | AH:'Ha' | AI:'Hk' | AJ:'Ha' | AK:'Hk' | AL:'Ha' ... (+27 kolom)
+  Row 9: A:'TUNAS POKOK'
+- Pola Rumus Unik (115 pola mencakup 13671 sel rumus):
+  * [Kolom BM | BM10:BM73 s/d BM266:BM280 (3 blok/sel)]: =Q10+U10+Y10+AC10+AG10+AK10+AO10+AS10+AW10+BA10+BE10+BI10
+  * [Kolom BO | BO10:BO73 s/d BO266:BO280 (5 blok/sel)]: =IFERROR(BM10/BL10,0)
+  * [Kolom J | J11:J48 s/d J10 (6 blok/sel)]: =IFERROR(K11/E11,0)
+  * [Kolom K | K11:K48 s/d K10 (8 blok/sel)]: =N11+R11+V11+Z11+AD11+AH11+AL11+AP11+AT11+AX11+BB11+BF11
+  * [Kolom O | O11:O48 s/d O10 (8 blok/sel)]: =N11*$L11
+  * [Kolom S | S11:S48 s/d S10 (8 blok/sel)]: =R11*$L11
+  * [Kolom W | W11:W48 s/d W10 (8 blok/sel)]: =V11*$L11
+  * [Kolom AA | AA11:AA48 s/d AA10 (8 blok/sel)]: =Z11*$L11
+  * [Kolom AE | AE11:AE48 s/d AE10 (8 blok/sel)]: =AD11*$L11
+  * [Kolom AI | AI11:AI48 s/d AI10 (8 blok/sel)]: =AH11*$L11
+  * [Kolom AM | AM11:AM48 s/d AM10 (8 blok/sel)]: =AL11*$L11
+  * [Kolom AQ | AQ11:AQ48 s/d AQ10 (8 blok/sel)]: =AP11*$L11
+  * [Kolom AU | AU11:AU48 s/d AU10 (8 blok/sel)]: =AT11*$L11
+  * [Kolom AY | AY11:AY48 s/d AY10 (8 blok/sel)]: =AX11*$L11
+  * [Kolom BC | BC11:BC48 s/d BC10 (8 blok/sel)]: =BB11*$L11
+  * [Kolom BG | BG11:BG48 s/d BG10 (8 blok/sel)]: =BF11*$L11
+  * [Kolom BJ | BJ11:BM74 s/d BJ10 (6 blok/sel)]: =N11+R11+V11+Z11+AD11+AH11+AL11+AP11+AT11+AX11+BB11+BF11
+  * [Kolom BN | BN11:BN74 s/d BN10 (6 blok/sel)]: =BL11/K11
+  * [Kolom BP | BP11:BQ74 s/d BP10 (6 blok/sel)]: =BJ11-BL11
+  * [Kolom A | A12:A48 s/d A263 (18 blok/sel)]: =A11+1
+  * [Kolom I | I12:I48 s/d I263 (28 blok/sel)]: =I11
+  * [Kolom L | L12:L48 s/d L198 (25 blok/sel)]: =L11
+  * [E49:H54]: =SUMIF($D$10:$D$48,$D49,E$10:E$48)
+  * [K49:K54]: =SUMIF($D$10:$D$48,$D49,K$10:K$48)
+  * [Kolom L | L49:L55 s/d L163:L168 (3 blok/sel)]: =IFERROR(M49/K49,0)
+  * [M49:BG54]: =SUMIF($D$10:$D$48,$D49,M$10:M$48)
+  * [BH49:BI53]: =SUMIF($D$10:$D$48,$D49,BH$10:BH$48)
+  * [AG54:BI54]: =SUMIF($D$10:$D$48,$D54,AG$10:AG$48)
+  * [Kolom F | F55:BI55 s/d F269 (7 blok/sel)]: =SUM(F49:F54)
+  * [Kolom M | M55:N55 s/d M235 (2 blok/sel)]: =SUM(M49:M54)
+  * [E86:H91]: =SUMIF($D$56:$D$85,$D86,E$56:E$85)
+  * [K86:Z91]: =SUMIF($D$56:$D$85,$D86,K$56:K$85)
+  * [AA86:BI91]: =SUMIF($D$56:$D$85,$D86,AA$56:AA$85)
+  * [M123:AB127]: =SUMIF($D$93:$D$122,$D123,M$93:M$122)
+  * [AC123:BI127]: =SUMIF($D$93:$D$122,$D123,AC$93:AC$122)
+  * [Kolom F | F124:H127 s/d F123 (2 blok/sel)]: =SUMIF($D$93:$D$122,$D124,F$93:F$122)
+  * [Kolom K | K128:N128 s/d K269:M269 (4 blok/sel)]: =SUM(K123:K127)
+  * [M163:AB167]: =SUMIF($D$129:$D$162,$D163,M$129:M$162)
+  * [AC163:BI167]: =SUMIF($D$129:$D$162,$D163,AC$129:AC$162)
+  * [Kolom F | F164:H167 s/d F163 (2 blok/sel)]: =SUMIF($D$129:$D$162,$D164,F$129:F$162)
+  * [G168:H168]: =SUM(G163:G167)
+  * [M196:AB199]: =SUMIF($D$169:$D$195,$D196,M$169:M$195)
+  * [AC196:BI199]: =SUMIF($D$169:$D$195,$D196,AC$169:AC$195)
+  * [Kolom F | F197:H199 s/d F196 (2 blok/sel)]: =SUMIF($D$169:$D$195,$D197,F$169:F$195)
+  * [E230:F234]: =SUMIF($D$201:$D$229,$D230,E$201:E$229)
+  * [Kolom G | G230:H234 s/d G264 (2 blok/sel)]: =SUMIF($D$236:$D$263,$D230,G$236:G$263)
+  * [M230:AB234]: =SUMIF($D$201:$D$229,$D230,M$201:M$229)
+  * [AC230:BI234]: =SUMIF($D$201:$D$229,$D230,AC$201:AC$229)
+  * [Kolom O | O235:BI235 s/d O280:BI280 (3 blok/sel)]: =SUM(O230:O234)
+  * [M264:AB268]: =SUMIF($D$236:$D$263,$D264,M$236:M$263)
+  * [AC264:BI268]: =SUMIF($D$236:$D$263,$D264,AC$236:AC$263)
+  * [Kolom F | F265:H268 s/d F264 (2 blok/sel)]: =SUMIF($D$236:$D$263,$D265,F$236:F$263)
+  * [K270:K279]: =SUMIF($D$10:$D$269,$D270,K$10:K$269)/2
+  * [M270:AB279]: =SUMIF($D$10:$D$269,$D270,M$10:M$269)/2
+  * [Kolom AC | AC270:BI277 s/d AC278:BI279 (2 blok/sel)]: =SUMIF($D$10:$D$269,$D270,AC$10:AC$269)/2
+  * [E271:E279]: =SUMIF($D$10:$D$269,D271,$E$10:$E$269)/2
+  * [Kolom F | F271:H279 s/d F270 (2 blok/sel)]: =SUMIF($D$10:$D$269,$D271,F$10:F$269)/2
+  * [BA277:BI277]: =SUMIF($D$10:$D$269,$D277,BA$10:BA$269)/2
+  * [Kolom E | E280:M280 s/d E269 (8 blok/sel)]: =SUM(E270:E279)
+  * [Kolom B | B10 s/d B229 (189 blok/sel)]: ='Piringan Manual'!B10
+  ... (+55 pola rumus lainnya dengan struktur serupa)
+
+## SHEET: Input Data Pupuk
+- Dimensi: 2676 baris | Sel terisi: 37629 | Total sel rumus: 16015
+- Merged Cells (8): Q4:Q6, R4:R6, C1:P1, C2:P3, E4:E5, L4:L6, M4:N4, O4:P4
+- Contoh Header & Baris Data:
+  Row 1: C:'INPUT DATA PUPUK 2027 HARIAN '
+  Row 2: C:'EAS'
+  Row 3: Z:'Inti'
+  Row 4: C:'Bulan' | D:'Tanggal' | E:'Kebun Inti' | F:'Afd/' | G:'Lokasi' | H:'Tahun' | I:'Luas' | J:'Jumlah HK' | K:'Hasil' | L:'Jumlah Pokok' | M:'TERIMA BAHAN' | O:'Pemakaian Bahan' | Q:'Rotasi Aplikasi' | R:'Keterangan' | U:'AGUSTUS' | V:1 | Z:'Plasma'
+  Row 5: C:'Aplikasi' | D:'Aplikasi' | F:'Koperasi' | G:'Aplikasi' | H:'Tanam' | I:'Blok' | J:'Penabur' | K:'Kerja' | M:'Nama' | N:'Jumlah' | O:'Nama' | P:'Jumlah' | S:0 | U:1 | Z:'Tidak Ada Aplikasi'
+  Row 6: G:'(Blok)' | I:'(Ha)' | J:'(HK)' | K:'(Ha)' | M:'Bahan' | N:'(Kg)' | O:'Bahan' | P:'(Kg)' | U:8 | V:19
+  Row 8: A:'EAS' | B:'EAS' | T:1 | U:8 | V:19 | X:'JANUARI' | Y:8 | Z:45291
+  Row 9: A:'EAS' | B:'EAS' | T:1 | U:8 | V:19 | X:'JANUARI' | Y:8 | Z:45291
+- Pola Rumus Unik (7 pola mencakup 16015 sel rumus):
+  * [Kolom A | A8:B23 s/d A319 (43 blok/sel)]: =$C$2&C8&F8&O8
+  * [Kolom U | U8:U239 s/d U9 (39 blok/sel)]: =IF(T8<$U$6,$U$6,0)
+  * [Kolom V | V8:V71 s/d V2632:V2676 (42 blok/sel)]: =IF(D8<=$V$6,$V$6,0)
+  * [Kolom Z | Z8:Z71 s/d Z2632:Z2676 (42 blok/sel)]: =IF(T8=0,"",DATE(2024,T8,D8))
+  * [Kolom Y | Y9:Y72 s/d Y8 (43 blok/sel)]: =IF(T9<=$U$6,$U$6,0)
+  * [Kolom B | B151:B214 s/d B319 (5 blok/sel)]: =$C$2&D151&G151&P151
+  * [S5]: =SUBTOTAL(9,P8:P1669)
+
+## SHEET: Data pupuk PerBlok
+- Dimensi: 287 baris | Sel terisi: 11959 | Total sel rumus: 10034
+- Merged Cells (53): I2:J2, B5:B7, C5:C7, D5:D7, E5:E7, F5:F7, G5:G7, H5:S5, W5:Y6, Z5:AB6, AC5:AE6, AF5:AH6, AI5:AK6, AY5:AY6, H6:J6 ...
+- Contoh Header & Baris Data:
+  Row 1: B:'PT. ENGGANG ALAM SAWITA'
+  Row 2: B:'Enggang Estate'
+  Row 3: B:'REKAPITULASI PROGRAM DAN REALISASI PEMUPUKAN ANORGANIK TAHUN 2027 (INTI)'
+  Row 5: B:'Afd.' | C:'Blok' | D:'Tahun Tanam' | E:'Luas(ha)' | F:'Jumlah Pokok NRZ' | G:'Pkk/Ha' | H:'NPK 13' | T:'KIESERITE' | W:'MOP' | Z:'ROCK PHOSPHATE' | AC:'DOLOMITE' | AF:'UREA' | AI:'HGFB' | AL:'Total' | AQ:'SISA PUPUK NPK13' | AU:'SISA PUPUK MOP' | AV:'SISA PUPUK RP' | AW:'SISA PUPUK HGFB' | AX:'SISA PUPUK DOLOMITE' | AY:'SISA PUPUK UREA'
+  Row 6: H:'Rotasi 1' | K:'Rotasi 2' | N:'Rotasi 3' | Q:'Total' | AQ:'ROT 1' | AR:'ROT 2' | AS:'ROT 3' | AT:'TOTAL'
+  Row 7: H:'Prg' | I:'Real' | J:'%' | K:'Prg' | L:'Real' | M:'%' | N:'Prg' | O:'Real' | P:'%' | Q:'Prg' | R:'Real' | S:'%' | T:'Prg' | U:'Real' | V:'%' | W:'Prg' | X:'Real' | Y:'%' | Z:'Prg' | AA:'Real' | AB:'%' | AC:'Prg' | AD:'Real' | AE:'%' | AF:'Prg' ... (+13 kolom)
+  Row 9: A:1 | B:'B1' | C:'CB13A' | D:2013 | E:11.909327 | F:1046 | G:87.830316 | H:1550 | I:0 | J:0 | K:1550 | L:0 | M:0 | N:2100 | O:0 | P:0 | Q:5200 | R:0 | S:0 | T:0 | U:0 | V:0 | X:0 | Y:0 | Z:2100 ... (+21 kolom)
+  Row 10: A:1 | B:'B1' | C:'CB13B' | D:2013 | E:15.050608 | F:1252 | G:83.186009 | H:1900 | I:0 | J:0 | K:1900 | L:0 | M:0 | N:2500 | O:0 | P:0 | Q:6300 | R:0 | S:0 | T:0 | U:0 | V:0 | X:0 | Y:0 | Z:2500 ... (+21 kolom)
+- Pola Rumus Unik (214 pola mencakup 10034 sel rumus):
+  * [Kolom AL | AL9:AM47 s/d AL237:AM264 (7 blok/sel)]: =+Q9+AF9+T9+W9+Z9+AC9+AI9
+  * [Kolom G | G10:G54 s/d G9 (8 blok/sel)]: =+IF(F10=0,0,F10/E10)
+  * [Kolom J | J10:J54 s/d J9 (8 blok/sel)]: =IFERROR(IF(I10=0,0,I10/H10*100),0)
+  * [Kolom M | M10:M54 s/d M9 (8 blok/sel)]: =IF(L10=0,0,L10/K10*100)
+  * [Kolom P | P10:P54 s/d P9 (8 blok/sel)]: =IFERROR(IF(O10=0,0,O10/N10*100),0)
+  * [Kolom Q | Q10:R47 s/d Q9 (8 blok/sel)]: =+H10+N10+K10
+  * [Kolom S | S10:S54 s/d S9 (8 blok/sel)]: =IFERROR(IF(R10=0,0,R10/Q10*100),0)
+  * [Kolom V | V10:V54 s/d V9 (8 blok/sel)]: =IFERROR(IF(U10=0,0,U10/T10*100),0)
+  * [Kolom Y | Y10:Y54 s/d Y9 (8 blok/sel)]: =IFERROR(IF(X10=0,0,X10/W10*100),0)
+  * [Kolom AB | AB10:AB54 s/d AB9 (8 blok/sel)]: =IFERROR(IF(AA10=0,0,AA10/Z10*100),0)
+  * [Kolom AE | AE10:AE54 s/d AE9 (8 blok/sel)]: =IFERROR(IF(AD10=0,0,AD10/AC10*100),0)
+  * [Kolom AH | AH10:AH54 s/d AH9 (8 blok/sel)]: =IFERROR(IF(AG10=0,0,AG10/AF10*100),0)
+  * [Kolom AK | AK10:AK47 s/d AK9 (6 blok/sel)]: =IFERROR(IF(AJ10=0,0,AJ10/AI10*100),0)
+  * [Kolom AN | AN10:AN54 s/d AN9 (8 blok/sel)]: =IFERROR(IF(AM10=0,0,AM10/AL10*100),0)
+  * [Kolom AQ | AQ10:AQ73 s/d AQ9 (6 blok/sel)]: =H10-I10
+  * [Kolom AR | AR10:AR73 s/d AR9 (6 blok/sel)]: =K10-L10
+  * [Kolom AS | AS10:AS73 s/d AS9 (6 blok/sel)]: =N10-O10
+  * [Kolom AT | AT10:AT73 s/d AT9 (6 blok/sel)]: =Q10-R10
+  * [Kolom AU | AU10:AU73 s/d AU9 (6 blok/sel)]: =W10-X10
+  * [Kolom AV | AV10:AV73 s/d AV9 (6 blok/sel)]: =Z10-AA10
+  * [Kolom AW | AW10:AW73 s/d AW9 (6 blok/sel)]: =AI10-AJ10
+  * [Kolom AX | AX10:AX73 s/d AX9 (6 blok/sel)]: =AC10-AD10
+  * [Kolom AY | AY10:AY73 s/d AY9 (6 blok/sel)]: =AF10-AG10
+  * [Kolom B | B11:B47 s/d B231 (18 blok/sel)]: =B10
+  * [AJ48:AJ53]: =+SUMIF($D$9:$D$47,$D48,AJ$9:AJ$47)
+  * [Kolom AK | AK48:AK54 s/d AK273:AK283 (6 blok/sel)]: =IF(AJ48=0,0,AJ48/AI48*100)
+  * [Kolom E | E49:F52 s/d E53 (3 blok/sel)]: =+SUMIF($D$9:$D$47,$D49,E$9:E$47)
+  * [Kolom H | H49:I52 s/d H53 (3 blok/sel)]: =+SUMIF($D$9:$D$47,$D49,H$9:H$47)
+  * [Kolom K | K49:L52 s/d K53 (3 blok/sel)]: =+SUMIF($D$9:$D$47,$D49,K$9:K$47)
+  * [Kolom N | N49:O52 s/d N53 (3 blok/sel)]: =+SUMIF($D$9:$D$47,$D49,N$9:N$47)
+  * [Kolom Q | Q49:R52 s/d Q53 (3 blok/sel)]: =+SUMIF($D$9:$D$47,$D49,Q$9:Q$47)
+  * [Kolom T | T49:U52 s/d T53 (3 blok/sel)]: =+SUMIF($D$9:$D$47,$D49,T$9:T$47)
+  * [Kolom W | W49:AA52 s/d W53 (3 blok/sel)]: =+SUMIF($D$9:$D$47,$D49,W$9:W$47)
+  * [Kolom AC | AC49:AD52 s/d AC53 (3 blok/sel)]: =+SUMIF($D$9:$D$47,$D49,AC$9:AC$47)
+  * [Kolom AF | AF49:AG52 s/d AF53 (3 blok/sel)]: =+SUMIF($D$9:$D$47,$D49,AF$9:AF$47)
+  * [Kolom AI | AI49:AI52 s/d AI53 (3 blok/sel)]: =+SUMIF($D$9:$D$47,$D49,AI$9:AI$47)
+  * [Kolom AL | AL49:AM52 s/d AL53 (3 blok/sel)]: =+SUMIF($D$9:$D$47,$D49,AL$9:AL$47)
+  * [AJ86:AJ92]: =IFERROR(IF(AI86=0,0,AI86/AH86*100),0)
+  * [Kolom E | E87:F91 s/d E86 (2 blok/sel)]: =+SUMIF($D$56:$D$85,$D87,E$56:E$85)
+  * [Kolom H | H87:I91 s/d H86 (2 blok/sel)]: =+SUMIF($D$56:$D$85,$D87,H$56:H$85)
+  * [Kolom K | K87:L91 s/d K86 (2 blok/sel)]: =+SUMIF($D$56:$D$85,$D87,K$56:K$85)
+  * [Kolom N | N87:O91 s/d N86 (2 blok/sel)]: =+SUMIF($D$56:$D$85,$D87,N$56:N$85)
+  * [Kolom Q | Q87:R91 s/d Q86 (2 blok/sel)]: =+SUMIF($D$56:$D$85,$D87,Q$56:Q$85)
+  * [Kolom T | T87:U91 s/d T86 (2 blok/sel)]: =+SUMIF($D$56:$D$85,$D87,T$56:T$85)
+  * [Kolom W | W87:AA91 s/d W86 (2 blok/sel)]: =+SUMIF($D$56:$D$85,$D87,W$56:W$85)
+  * [Kolom AC | AC87:AD91 s/d AC86 (2 blok/sel)]: =+SUMIF($D$56:$D$85,$D87,AC$56:AC$85)
+  * [Kolom AF | AF87:AG91 s/d AF86 (2 blok/sel)]: =+SUMIF($D$56:$D$85,$D87,AF$56:AF$85)
+  * [Kolom AI | AI87:AI91 s/d AI86 (2 blok/sel)]: =+SUMIF($D$56:$D$85,$D87,AI$56:AI$85)
+  * [Kolom AL | AL87:AM91 s/d AL86 (2 blok/sel)]: =+SUMIF($D$56:$D$85,$D87,AL$56:AL$85)
+  * [Kolom F | F125:F128 s/d F124 (2 blok/sel)]: =+SUMIF($D$93:$D$122,$D125,F$93:F$122)
+  * [Kolom H | H125:I128 s/d H124 (2 blok/sel)]: =+SUMIF($D$93:$D$122,$D125,H$93:H$122)
+  * [Kolom K | K125:L128 s/d K124 (2 blok/sel)]: =+SUMIF($D$93:$D$122,$D125,K$93:K$122)
+  * [Kolom N | N125:O128 s/d N124 (2 blok/sel)]: =+SUMIF($D$93:$D$122,$D125,N$93:N$122)
+  * [Kolom Q | Q125:R128 s/d Q124 (2 blok/sel)]: =+SUMIF($D$93:$D$122,$D125,Q$93:Q$122)
+  * [Kolom T | T125:U128 s/d T124 (2 blok/sel)]: =+SUMIF($D$93:$D$122,$D125,T$93:T$122)
+  * [Kolom W | W125:AA128 s/d W124 (2 blok/sel)]: =+SUMIF($D$93:$D$122,$D125,W$93:W$122)
+  * [Kolom AC | AC125:AD128 s/d AC124 (2 blok/sel)]: =+SUMIF($D$93:$D$122,$D125,AC$93:AC$122)
+  * [Kolom AF | AF125:AJ128 s/d AF124 (2 blok/sel)]: =+SUMIF($D$93:$D$122,$D125,AF$93:AF$122)
+  * [Kolom AL | AL125:AM128 s/d AL124 (2 blok/sel)]: =+SUMIF($D$93:$D$122,$D125,AL$93:AL$122)
+  * [AJ164:AJ168]: =+SUMIF($D$130:$D$163,$D164,AJ$130:AJ$163)
+  ... (+154 pola rumus lainnya dengan struktur serupa)
+
+## SHEET: Rekap Bulanan Pupuk
+- Dimensi: 98 baris | Sel terisi: 3984 | Total sel rumus: 3172
+- Contoh Header & Baris Data:
+  Row 1: B:'REALISASI PEMUPUKAN BULANAN'
+  Row 2: B:'KEBUN ENGGANG ESTATE'
+  Row 5: A:'EAS' | B:'Afd' | C:'Pupuk' | D:'Jan' | G:'Feb' | J:'Mar' | M:'Apr' | P:'Mei' | S:'JUN' | V:'Jul' | Y:'AGU' | AB:'Sep' | AE:'OKT' | AH:'NOV' | AK:'Des' | AN:'Total' | AW:'Bulan Lalu' | AZ:'Bulan Ini' | BC:'S/d Bulan ini'
+  Row 6: D:'Real' | E:'Prog' | F:'%' | G:'Real' | H:'Prog' | I:'%' | J:'Real' | K:'Prog' | L:'%' | M:'Real' | N:'Prog' | O:'%' | P:'Real' | Q:'Prog' | R:'%' | S:'Real' | T:'Prog' | U:'%' | V:'Real' | W:'Prog' | X:'%' | Y:'Real' | Z:'Prog' | AA:'%' | AB:'Real' ... (+23 kolom)
+  Row 8: B:'B1' | C:'NPK 13' | D:0 | F:0 | G:0 | H:0 | I:0 | J:0 | K:0 | L:0 | M:0 | N:15516.666667 | O:0 | P:0 | Q:15516.666667 | R:0 | S:0 | T:15516.666667 | U:0 | V:0 | W:13900 | X:0 | Y:0 | Z:13900 | AA:0 ... (+24 kolom)
+  Row 9: B:'B1' | C:'NPK 12' | D:0 | E:0 | F:0 | G:0 | H:0 | I:0 | J:0 | K:0 | L:0 | M:0 | N:0 | O:0 | P:0 | Q:0 | R:0 | S:0 | T:0 | U:0 | V:0 | W:0 | X:0 | Y:0 | Z:0 ... (+25 kolom)
+  Row 10: B:'B1' | C:'NPK 15' | D:0 | E:0 | F:0 | G:0 | H:0 | I:0 | J:0 | K:0 | L:0 | M:0 | N:0 | O:0 | P:0 | Q:0 | R:0 | S:0 | T:0 | U:0 | V:0 | W:0 | X:0 | Y:0 | Z:0 ... (+25 kolom)
+  Row 11: B:'B1' | C:'TSP' | D:0 | F:0 | G:0 | H:0 | I:0 | J:0 | K:0 | L:0 | M:0 | N:0 | O:0 | P:0 | R:0 | S:0 | T:0 | U:0 | V:0 | W:0 | X:0 | Y:0 | Z:0 | AA:0 | AB:0 ... (+23 kolom)
+- Pola Rumus Unik (109 pola mencakup 3172 sel rumus):
+  * [Kolom F | F8:F17 s/d F91 (15 blok/sel)]: =IFERROR(D8/E8,0)
+  * [Kolom I | I8:I17 s/d I91 (15 blok/sel)]: =IFERROR(G8/H8,0)
+  * [Kolom L | L8:L17 s/d L91 (15 blok/sel)]: =IFERROR(J8/K8,0)
+  * [Kolom O | O8:O17 s/d O91 (15 blok/sel)]: =IFERROR(M8/N8,0)
+  * [Kolom R | R8:R17 s/d R91 (15 blok/sel)]: =IFERROR(P8/Q8,0)
+  * [Kolom U | U8:U17 s/d U91 (15 blok/sel)]: =IFERROR(S8/T8,0)
+  * [Kolom X | X8:X17 s/d X91 (15 blok/sel)]: =IFERROR(V8/W8,0)
+  * [Kolom AA | AA8:AA17 s/d AA91 (15 blok/sel)]: =IFERROR(Y8/Z8,0)
+  * [Kolom AD | AD8:AD17 s/d AD91 (15 blok/sel)]: =IFERROR(AB8/AC8,0)
+  * [Kolom AG | AG8:AG17 s/d AG91 (15 blok/sel)]: =IFERROR(AE8/AF8,0)
+  * [Kolom AJ | AJ8:AJ17 s/d AJ91 (15 blok/sel)]: =IFERROR(AH8/AI8,0)
+  * [Kolom AM | AM8:AM17 s/d AM91 (15 blok/sel)]: =IFERROR(AK8/AL8,0)
+  * [Kolom AN | AN8:AO16 s/d AN74 (14 blok/sel)]: =SUMIF($D$6:$AM$6,AN$6,$D8:$AM8)
+  * [Kolom AP | AP8:AP17 s/d AP91 (26 blok/sel)]: =IFERROR(AN8/AO8,0)
+  * [Kolom AY | AY8:AY17 s/d AY91 (12 blok/sel)]: =IFERROR(AW8/AX8,0)
+  * [Kolom BB | BB8:BB17 s/d BB91 (12 blok/sel)]: =IFERROR(AZ8/BA8,0)
+  * [Kolom BE | BE8:BE17 s/d BE91 (12 blok/sel)]: =IFERROR(BC8/BD8,0)
+  * [Kolom AW | AW9:AX16 s/d AW74 (14 blok/sel)]: =+SUMIFS($D9:$AM9,$D$6:$AM$6,AW$6,$D$100:$AM$100,$C$98)
+  * [Kolom AZ | AZ9:BA16 s/d AZ74 (15 blok/sel)]: =+SUMIFS($D9:$AM9,$D$6:$AM$6,AZ$6,$D$98:$AM$98,$C$98)
+  * [Kolom BC | BC9:BD16 s/d BC74 (14 blok/sel)]: =+SUMIFS($D9:$AM9,$D$6:$AM$6,BC$6,$D$99:$AM$99,$C$98)
+  * [Kolom AO | AO19:AO27 s/d AO9 (8 blok/sel)]: =SUMIF($D$6:$AM$6,AO$6,$D19:$AM19)
+  * [Kolom B | B20:B27 s/d B75 (18 blok/sel)]: =B19
+  * [D85:E93]: =SUMIF($C$8:$C$83,$C85,D$8:D$83)
+  * [G85:H93]: =SUMIF($C$8:$C$83,$C85,G$8:G$83)
+  * [J85:K93]: =SUMIF($C$8:$C$83,$C85,J$8:J$83)
+  * [M85:N93]: =SUMIF($C$8:$C$83,$C85,M$8:M$83)
+  * [P85:Q93]: =SUMIF($C$8:$C$83,$C85,P$8:P$83)
+  * [S85:T93]: =SUMIF($C$8:$C$83,$C85,S$8:S$83)
+  * [V85:W93]: =SUMIF($C$8:$C$83,$C85,V$8:V$83)
+  * [Y85:Z93]: =SUMIF($C$8:$C$83,$C85,Y$8:Y$83)
+  * [AB85:AC93]: =SUMIF($C$8:$C$83,$C85,AB$8:AB$83)
+  * [AE85:AF93]: =SUMIF($C$8:$C$83,$C85,AE$8:AE$83)
+  * [AH85:AI93]: =SUMIF($C$8:$C$83,$C85,AH$8:AH$83)
+  * [AK85:AL93]: =SUMIF($C$8:$C$83,$C85,AK$8:AK$83)
+  * [AN85:AO93]: =SUMIF($C$8:$C$83,$C85,AN$8:AN$83)
+  * [AW85:AX93]: =SUMIF($C$8:$C$83,$C85,AW$8:AW$83)
+  * [AZ85:BA93]: =SUMIF($C$8:$C$83,$C85,AZ$8:AZ$83)
+  * [BC85:BD93]: =SUMIF($C$8:$C$83,$C85,BC$8:BC$83)
+  * [BC95:BD95]: =+BC94/1000
+  * [Kolom D | D8 s/d D82 (63 blok/sel)]: =SUMIF('Input Data Pupuk'!$A$8:$A$716,$A$5&D$5&$B8&$C8,'Input Data Pupuk'!$P$8:$P$716)
+  * [Kolom G | G8 s/d G82 (63 blok/sel)]: =SUMIF('Input Data Pupuk'!$A$8:$A$716,$A$5&G$5&$B8&$C8,'Input Data Pupuk'!$P$8:$P$716)
+  * [Kolom J | J8 s/d J82 (63 blok/sel)]: =SUMIF('Input Data Pupuk'!$A$8:$A$716,$A$5&J$5&$B8&$C8,'Input Data Pupuk'!$P$8:$P$716)
+  * [Kolom M | M8 s/d M82 (63 blok/sel)]: =SUMIF('Input Data Pupuk'!$A$8:$A$716,$A$5&M$5&$B8&$C8,'Input Data Pupuk'!$P$8:$P$716)
+  * [Kolom N | N8 s/d N63 (6 blok/sel)]: ='Data pupuk PerBlok'!H54/3
+  * [Kolom P | P8 s/d P82 (35 blok/sel)]: =SUMIF('Input Data Pupuk'!$A$8:$A$2656,$A$5&P$5&$B8&$C8,'Input Data Pupuk'!$P$8:$P$2656)
+  * [Kolom S | S8 s/d S82 (32 blok/sel)]: =SUMIF('Input Data Pupuk'!$A$8:$A$2656,$A$5&S$5&$B8&$C8,'Input Data Pupuk'!$P$8:$P$2656)
+  * [Kolom V | V8 s/d V82 (35 blok/sel)]: =SUMIF('Input Data Pupuk'!$A$8:$A$2656,$A$5&V$5&$B8&$C8,'Input Data Pupuk'!$P$8:$P$2656)
+  * [Kolom W | W8 s/d W19 (2 blok/sel)]: ='Data pupuk PerBlok'!K54/3
+  * [Kolom Y | Y8 s/d Y81 (30 blok/sel)]: =SUMIF('Input Data Pupuk'!$A$8:$A$2656,$A$5&Y$5&$B8&$C8,'Input Data Pupuk'!$P$8:$P$2656)
+  * [Kolom AB | AB8 s/d AB82 (35 blok/sel)]: =SUMIF('Input Data Pupuk'!$A$8:$A$2656,$A$5&AB$5&$B8&$C8,'Input Data Pupuk'!$P$8:$P$2656)
+  * [Kolom AE | AE8 s/d AE82 (35 blok/sel)]: =SUMIF('Input Data Pupuk'!$A$8:$A$2565,$A$5&AE$5&$B8&$C8,'Input Data Pupuk'!$P$8:$P$2565)
+  * [Kolom AF | AF8 s/d AF19 (2 blok/sel)]: ='Data pupuk PerBlok'!N54/3
+  * [Kolom AH | AH8 s/d AH82 (35 blok/sel)]: =SUMIF('Input Data Pupuk'!$A$8:$A$2565,$A$5&AH$5&$B8&$C8,'Input Data Pupuk'!$P$8:$P$2565)
+  * [Kolom AK | AK8 s/d AK82 (35 blok/sel)]: =SUMIF('Input Data Pupuk'!$A$8:$A$2565,$A$5&AK$5&$B8&$C8,'Input Data Pupuk'!$P$8:$P$2565)
+  * [Kolom AX | AX8 s/d AX74 (7 blok/sel)]: =+SUMIFS($D8:$AM8,$D$6:$AM$6,AX$6,$D$100:$AM$100,$C$98)
+  * [Kolom BA | BA8 s/d BA74 (7 blok/sel)]: =+SUMIFS($D8:$AM8,$D$6:$AM$6,BA$6,$D$98:$AM$98,$C$98)
+  * [Kolom BD | BD8 s/d BD74 (7 blok/sel)]: =+SUMIFS($D8:$AM8,$D$6:$AM$6,BD$6,$D$99:$AM$99,$C$98)
+  * [Kolom P | P9 s/d P79 (28 blok/sel)]: =SUMIF('Input Data Pupuk'!$A$8:$A$1669,$A$5&P$5&$B9&$C9,'Input Data Pupuk'!$P$8:$P$1669)
+  * [Kolom S | S9 s/d S15 (7 blok/sel)]: =SUMIF('Input Data Pupuk'!$A$8:$A$716,$A$5&S$5&$B9&$C9,'Input Data Pupuk'!$P$8:$P$716)
+  * [Kolom V | V9 s/d V79 (28 blok/sel)]: =SUMIF('Input Data Pupuk'!$A$8:$A$1669,$A$5&V$5&$B9&$C9,'Input Data Pupuk'!$P$8:$P$1669)
+  ... (+49 pola rumus lainnya dengan struktur serupa)
+
+## SHEET: BIAYA INTI
+- Dimensi: 177 baris | Sel terisi: 10669 | Total sel rumus: 0
+- Merged Cells (39): A1:A2, B1:B2, C44:E44, C55:E55, C58:E58, C59:E59, C79:E79, C90:E90, C163:E163, C164:E164, C160:E160, C149:E149, C128:E128, C129:E129, C125:E125 ...
+- Contoh Header & Baris Data:
+  Row 1: A:'DIVISI' | B:'Tahun' | C:'No.' | D:'Acc' | E:'ACTIVITY' | F:'Total Setahun 2027' | J:'SBI September 2027' | N:'Jan' | R:'Feb' | V:'Mar' | Z:'Apr' | AD:'May' | AH:'Jun' | AL:'Jul' | AP:'Aug' | AT:'Sep' | AX:'Oct' | BB:'Nov' | BF:'Dec'
+  Row 2: F:'Bgt' | G:'Act' | H:'Bgt-Act' | I:'Var%' | J:'Bgt' | K:'Act' | L:'Bgt-Act' | M:'Var%' | N:'Bgt' | O:'Act' | P:'Bgt-Act' | Q:'Var%' | R:'Bgt' | S:'Act' | T:'Bgt-Act' | V:'Bgt' | W:'Act' | X:'Bgt-Act' | Y:'Var%' | Z:'Bgt' | AA:'Act' | AB:'Bgt-Act' | AC:'Var%' | AD:'Bgt' | AE:'Act' ... (+30 kolom)
+  Row 3: A:'EAS' | B:2027 | C:'1. BIAYA PANEN & PENGUMPULAN' | F:160072366563.10437 | G:102906939920 | H:57165426643.10437 | I:0.642878 | J:123898014656.8525 | K:102906939920 | L:20991074736.852493 | M:0.830578 | N:14103779390.506641 | O:18280843134 | P:-4177063743.493359 | Q:1.296166 | R:13126192214.511053 | S:15578400595 | T:-2452208380.488947 | U:1.186818 | V:16560152345.039814 | W:12716814075 | X:3843338270.039814 | Y:0.767916 | Z:13868090547.612078 | AA:6962873694 ... (+34 kolom)
+  Row 4: A:'EAS' | B:2027 | C:51 | D:'012XX' | E:'Tenaga Kerja Langsung (DHC)' | F:62547553443.90873 | G:48703965021 | H:13843588422.90873 | I:0.778671 | J:47601932294.50965 | K:48703965021 | L:-1102032726.490349 | M:1.023151 | N:5160235462.323727 | O:4093177851 | P:1067057611.323727 | Q:0.793215 | R:4998082269.56403 | S:4220254408 | T:777827861.56403 | U:0.844375 | V:6696382732.045224 | W:5847503833 | X:848878899.045224 | Y:0.873233 ... (+36 kolom)
+  Row 5: A:'EAS' | B:2027 | C:51 | D:'013XX' | E:'Bongkar Muat TBS (IHC)' | F:29242428865.275337 | G:23619432650 | H:5622996215.275337 | I:0.807711 | J:22436930107.078587 | K:23619432650 | L:-1182502542.921413 | M:1.052703 | N:2364382109.195517 | O:1558027728 | P:806354381.195517 | Q:0.658958 | R:2301826470.975652 | S:1753280645 | T:548545825.975652 | U:0.761691 | V:3525413521.019076 | W:2867882169 | X:657531352.019076 | Y:0.813488 ... (+36 kolom)
+  Row 6: A:'EAS' | B:2027 | C:51 | D:'013XX' | E:'Transportasi TBS (IHC)' | F:29242428865.275337 | G:23619432650 | H:5622996215.275337 | I:0.807711 | J:22436930107.078587 | K:23619432650 | L:-1182502542.921413 | M:1.052703 | N:2364382109.195517 | O:1558027728 | P:806354381.195517 | Q:0.658958 | R:2301826470.975652 | S:1753280645 | T:548545825.975652 | U:0.761691 | V:3525413521.019076 | W:2867882169 | X:657531352.019076 | Y:0.813488 ... (+36 kolom)
+  Row 7: A:'EAS' | B:2027 | C:51 | D:'013XX' | E:'Mandor dan Krani (IHC)' | F:26887468952.634552 | G:19018953321 | H:7868515631.634552 | I:0.707354 | J:20283617653.0648 | K:19018953321 | L:1264664332.0648 | M:0.937651 | N:2317518466.804398 | O:2056728595 | P:260789871.804398 | Q:0.88747 | R:2203829411.405874 | S:2027405601 | T:176423810.405874 | U:0.919947 | V:2485736372.345784 | W:2337526928 | X:148209444.345784 | Y:0.940376 ... (+36 kolom)
+  Row 8: A:'EAS' | B:2027 | C:51 | D:'013XX' | E:'Peralatan Panen (IHC)' | F:26887468952.634552 | G:19018953321 | H:7868515631.634552 | I:0.707354 | J:20283617653.0648 | K:19018953321 | L:1264664332.0648 | M:0.937651 | N:2317518466.804398 | O:2056728595 | P:260789871.804398 | Q:0.88747 | R:2203829411.405874 | S:2027405601 | T:176423810.405874 | U:0.919947 | V:2485736372.345784 | W:2337526928 | X:148209444.345784 | Y:0.940376 ... (+36 kolom)
+- Pola Rumus: Tidak ada rumus (data murni / nilai statis)
+
+## SHEET: BIAYA PLASMA
+- Dimensi: 107 baris | Sel terisi: 6432 | Total sel rumus: 0
+- Merged Cells (31): C44:E44, C94:E94, C55:E55, C58:E58, C59:E59, C79:E79, C90:E90, C93:E93, BF1:BI1, C9:E9, C20:E20, C23:E23, C24:E24, AH1:AK1, AL1:AO1 ...
+- Contoh Header & Baris Data:
+  Row 1: A:'DIVISI' | B:'Tahun' | C:'No.' | D:'Acc' | E:'ACTIVITY' | F:'Total Setahun 2027' | J:'SBI September 2027' | N:'Jan' | R:'Feb' | V:'Mar' | Z:'Apr' | AD:'May' | AH:'Jun' | AL:'Jul' | AP:'Aug' | AT:'Sep' | AX:'Oct' | BB:'Nov' | BF:'Dec'
+  Row 2: F:'Bgt' | G:'Act' | H:'Bgt-Act' | I:'Var%' | J:'Bgt' | K:'Act' | L:'Bgt-Act' | M:'Var%' | N:'Bgt' | O:'Act' | P:'Bgt-Act' | Q:'Var%' | R:'Bgt' | S:'Act' | T:'Bgt-Act' | U:'Var%' | V:'Bgt' | W:'Act' | X:'Bgt-Act' | Y:'Var%' | Z:'Bgt' | AA:'Act' | AB:'Bgt-Act' | AC:'Var%' | AD:'Bgt' ... (+31 kolom)
+  Row 3: A:'PLASMA' | B:2027 | C:'1. BIAYA PANEN & PENGUMPULAN' | F:160072366563.10437 | G:102906939920 | H:57165426643.10437 | I:0.642878 | J:123898014656.8525 | K:102906939920 | L:20991074736.852493 | M:0.830578 | N:14103779390.506641 | O:18280843134 | P:-4177063743.493359 | Q:1.296166 | R:13126192214.511053 | S:15578400595 | T:-2452208380.488947 | U:1.186818 | V:16560152345.039814 | W:12716814075 | X:3843338270.039814 | Y:0.767916 | Z:13868090547.612078 | AA:6962873694 ... (+34 kolom)
+  Row 4: A:'PLASMA' | B:2027 | C:51 | D:'012XX' | E:'Tenaga Kerja Langsung (DHC)' | F:62547553443.90873 | G:48703965021 | H:13843588422.90873 | I:0.778671 | J:47601932294.50965 | K:48703965021 | L:-1102032726.490349 | M:1.023151 | N:5160235462.323727 | O:4093177851 | P:1067057611.323727 | Q:0.793215 | R:4998082269.56403 | S:4220254408 | T:777827861.56403 | U:0.844375 | V:6696382732.045224 | W:5847503833 | X:848878899.045224 | Y:0.873233 ... (+36 kolom)
+  Row 5: A:'PLASMA' | B:2027 | C:51 | D:'013XX' | E:'Bongkar Muat TBS (IHC)' | F:29242428865.275337 | G:23619432650 | H:5622996215.275337 | I:0.807711 | J:22436930107.078587 | K:23619432650 | L:-1182502542.921413 | M:1.052703 | N:2364382109.195517 | O:1558027728 | P:806354381.195517 | Q:0.658958 | R:2301826470.975652 | S:1753280645 | T:548545825.975652 | U:0.761691 | V:3525413521.019076 | W:2867882169 | X:657531352.019076 | Y:0.813488 ... (+36 kolom)
+  Row 6: A:'PLASMA' | B:2027 | C:51 | D:'013XX' | E:'Transportasi TBS (IHC)' | F:29242428865.275337 | G:23619432650 | H:5622996215.275337 | I:0.807711 | J:22436930107.078587 | K:23619432650 | L:-1182502542.921413 | M:1.052703 | N:2364382109.195517 | O:1558027728 | P:806354381.195517 | Q:0.658958 | R:2301826470.975652 | S:1753280645 | T:548545825.975652 | U:0.761691 | V:3525413521.019076 | W:2867882169 | X:657531352.019076 | Y:0.813488 ... (+36 kolom)
+  Row 7: A:'PLASMA' | B:2027 | C:51 | D:'013XX' | E:'Mandor dan Krani (IHC)' | F:26887468952.634552 | G:19018953321 | H:7868515631.634552 | I:0.707354 | J:20283617653.0648 | K:19018953321 | L:1264664332.0648 | M:0.937651 | N:2317518466.804398 | O:2056728595 | P:260789871.804398 | Q:0.88747 | R:2203829411.405874 | S:2027405601 | T:176423810.405874 | U:0.919947 | V:2485736372.345784 | W:2337526928 | X:148209444.345784 | Y:0.940376 ... (+36 kolom)
+  Row 8: A:'PLASMA' | B:2027 | C:51 | D:'013XX' | E:'Peralatan Panen (IHC)' | F:26887468952.634552 | G:19018953321 | H:7868515631.634552 | I:0.707354 | J:20283617653.0648 | K:19018953321 | L:1264664332.0648 | M:0.937651 | N:2317518466.804398 | O:2056728595 | P:260789871.804398 | Q:0.88747 | R:2203829411.405874 | S:2027405601 | T:176423810.405874 | U:0.919947 | V:2485736372.345784 | W:2337526928 | X:148209444.345784 | Y:0.940376 ... (+36 kolom)
+- Pola Rumus: Tidak ada rumus (data murni / nilai statis)

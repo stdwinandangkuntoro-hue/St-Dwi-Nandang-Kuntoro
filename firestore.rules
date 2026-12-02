@@ -1,0 +1,413 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pillar 1 / Global Safety Net: Default-deny catch-all
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid)) ||
+        request.auth.token.email == 'stdwinandang.kuntoro@gmail.com'
+      );
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidAfdeling(val) {
+      return val is string && val.size() <= 16 && val in ['AFD 1', 'AFD 2', 'AFD 3', 'AFD 4'];
+    }
+
+    function isValidScopeAfdeling(val) {
+      return val is string && val.size() <= 16 && val in ['AFD 1', 'AFD 2', 'AFD 3', 'AFD 4', 'Estate'];
+    }
+
+    function isEstateOwner(estateId) {
+      return exists(/databases/$(database)/documents/estates/$(estateId)) &&
+        get(/databases/$(database)/documents/estates/$(estateId)).data.ownerId == request.auth.uid;
+    }
+
+    // Entity Validation Blueprints (Pillar 2)
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'estateName', 'region', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'estateName', 'region', 'createdAt', 'updatedAt'])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120
+        && data.role is string && data.role.size() <= 32 && data.role in ['estate_manager', 'asisten_kepala', 'asisten_afdeling', 'krani_produksi']
+        && data.estateName is string && data.estateName.size() >= 1 && data.estateName.size() <= 120
+        && data.region is string && data.region.size() >= 1 && data.region.size() <= 80
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEstate(data) {
+      return data.keys().hasAll(['ownerId', 'name', 'code', 'region', 'totalHa', 'afdelingCount', 'blockCount', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'name', 'code', 'region', 'totalHa', 'afdelingCount', 'blockCount', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 120
+        && data.code is string && data.code.size() >= 1 && data.code.size() <= 32
+        && data.region is string && data.region.size() >= 1 && data.region.size() <= 80
+        && data.totalHa is number && data.totalHa >= 0 && data.totalHa <= 1000000
+        && data.afdelingCount is number && data.afdelingCount >= 1 && data.afdelingCount <= 50
+        && data.blockCount is number && data.blockCount >= 0 && data.blockCount <= 5000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMasterBlock(data, estateId) {
+      return data.keys().hasAll(['ownerId', 'estateId', 'code', 'afdeling', 'areaHa', 'plantingYear', 'palms', 'budgetTonHa', 'actualTonHa', 'bjr', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'estateId', 'code', 'afdeling', 'areaHa', 'plantingYear', 'palms', 'budgetTonHa', 'actualTonHa', 'bjr', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.estateId == estateId
+        && data.code is string && data.code.size() >= 2 && data.code.size() <= 32
+        && isValidAfdeling(data.afdeling)
+        && data.areaHa is number && data.areaHa > 0 && data.areaHa <= 500
+        && data.plantingYear is number && data.plantingYear >= 1980 && data.plantingYear <= 2035
+        && data.palms is number && data.palms >= 0 && data.palms <= 100000
+        && data.budgetTonHa is number && data.budgetTonHa >= 0 && data.budgetTonHa <= 50
+        && data.actualTonHa is number && data.actualTonHa >= 0 && data.actualTonHa <= 50
+        && data.bjr is number && data.bjr >= 0 && data.bjr <= 50
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProductionLog(data, estateId) {
+      return data.keys().hasAll(['ownerId', 'estateId', 'year', 'month', 'afdeling', 'blockCode', 'actualTon', 'budgetTon', 'bunches', 'hk', 'akp', 'restanTon', 'rainfallMm', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'estateId', 'year', 'month', 'afdeling', 'blockCode', 'actualTon', 'budgetTon', 'bunches', 'hk', 'akp', 'restanTon', 'rainfallMm', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.estateId == estateId
+        && data.year is number && data.year >= 2015 && data.year <= 2035
+        && data.month is number && data.month >= 1 && data.month <= 12
+        && isValidAfdeling(data.afdeling)
+        && data.blockCode is string && data.blockCode.size() >= 2 && data.blockCode.size() <= 32
+        && data.actualTon is number && data.actualTon >= 0 && data.actualTon <= 50000
+        && data.budgetTon is number && data.budgetTon >= 0 && data.budgetTon <= 50000
+        && data.bunches is number && data.bunches >= 0 && data.bunches <= 5000000
+        && data.hk is number && data.hk >= 0 && data.hk <= 100000
+        && data.akp is number && data.akp >= 0 && data.akp <= 100
+        && data.restanTon is number && data.restanTon >= 0 && data.restanTon <= 5000
+        && data.rainfallMm is number && data.rainfallMm >= 0 && data.rainfallMm <= 2000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFertilizerLog(data, estateId) {
+      return data.keys().hasAll(['ownerId', 'estateId', 'year', 'month', 'afdeling', 'blockCode', 'fertilizerType', 'programTon', 'actualTon', 'rotation', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'estateId', 'year', 'month', 'afdeling', 'blockCode', 'fertilizerType', 'programTon', 'actualTon', 'rotation', 'status', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.estateId == estateId
+        && data.year is number && data.year >= 2015 && data.year <= 2035
+        && data.month is number && data.month >= 1 && data.month <= 12
+        && isValidAfdeling(data.afdeling)
+        && data.blockCode is string && data.blockCode.size() >= 2 && data.blockCode.size() <= 32
+        && data.fertilizerType is string && data.fertilizerType.size() <= 24 && data.fertilizerType in ['NPK 13', 'MOP', 'DOLOMITE', 'RP', 'UREA', 'HGFB']
+        && data.programTon is number && data.programTon >= 0 && data.programTon <= 10000
+        && data.actualTon is number && data.actualTon >= 0 && data.actualTon <= 10000
+        && data.rotation is string && data.rotation.size() >= 1 && data.rotation.size() <= 24
+        && data.status is string && data.status.size() <= 24 && data.status in ['Selesai', 'Sebagian', 'Belum']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidWorkPlan(data, estateId) {
+      return data.keys().hasAll(['ownerId', 'estateId', 'planType', 'year', 'month', 'date', 'afdeling', 'activity', 'unit', 'targetVolume', 'actualVolume', 'budgetRp', 'actualRp', 'status', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'estateId', 'planType', 'year', 'month', 'date', 'afdeling', 'activity', 'unit', 'targetVolume', 'actualVolume', 'budgetRp', 'actualRp', 'status', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.estateId == estateId
+        && data.planType is string && data.planType.size() <= 8 && data.planType in ['RKT', 'RKB', 'RKH']
+        && data.year is number && data.year >= 2015 && data.year <= 2035
+        && data.month is number && data.month >= 1 && data.month <= 12
+        && data.date is string && data.date.size() >= 4 && data.date.size() <= 20
+        && isValidScopeAfdeling(data.afdeling)
+        && data.activity is string && data.activity.size() >= 2 && data.activity.size() <= 120
+        && data.unit is string && data.unit.size() >= 1 && data.unit.size() <= 24
+        && data.targetVolume is number && data.targetVolume >= 0 && data.targetVolume <= 1000000
+        && data.actualVolume is number && data.actualVolume >= 0 && data.actualVolume <= 1000000
+        && data.budgetRp is number && data.budgetRp >= 0 && data.budgetRp <= 1000000000000
+        && data.actualRp is number && data.actualRp >= 0 && data.actualRp <= 1000000000000
+        && data.status is string && data.status.size() <= 24 && data.status in ['Terjadwal', 'Berjalan', 'Selesai']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOperationalLog(data, estateId) {
+      return data.keys().hasAll(['ownerId', 'estateId', 'category', 'year', 'month', 'date', 'afdeling', 'title', 'metricLabel', 'programValue', 'actualValue', 'costRp', 'status', 'notes', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'estateId', 'category', 'year', 'month', 'date', 'afdeling', 'title', 'metricLabel', 'programValue', 'actualValue', 'costRp', 'status', 'notes', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.estateId == estateId
+        && data.category is string && data.category.size() <= 24 && data.category in ['pemeliharaan', 'unit', 'biaya', 'absensi', 'laporan']
+        && data.year is number && data.year >= 2015 && data.year <= 2035
+        && data.month is number && data.month >= 1 && data.month <= 12
+        && data.date is string && data.date.size() >= 4 && data.date.size() <= 20
+        && isValidScopeAfdeling(data.afdeling)
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 120
+        && data.metricLabel is string && data.metricLabel.size() >= 1 && data.metricLabel.size() <= 40
+        && data.programValue is number && data.programValue >= 0 && data.programValue <= 1000000000
+        && data.actualValue is number && data.actualValue >= 0 && data.actualValue <= 1000000000
+        && data.costRp is number && data.costRp >= 0 && data.costRp <= 1000000000000
+        && data.status is string && data.status.size() >= 1 && data.status.size() <= 40
+        && data.notes is string && data.notes.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEstateMember(data, estateId) {
+      return data.keys().hasAll(['ownerId', 'estateId', 'name', 'email', 'role', 'afdeling', 'active', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'estateId', 'name', 'email', 'role', 'afdeling', 'active', 'createdAt', 'updatedAt'])
+        && isValidId(data.ownerId)
+        && data.estateId == estateId
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 120
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 200
+        && data.role is string && data.role.size() <= 32 && data.role in ['Estate Manager', 'Asisten Kepala', 'Asisten Afdeling', 'Krani Produksi']
+        && data.afdeling is string && data.afdeling.size() <= 16 && data.afdeling in ['Semua AFD', 'AFD 1', 'AFD 2', 'AFD 3', 'AFD 4']
+        && data.active is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Admins collection (out-of-band managed only)
+    match /admins/{adminId} {
+      allow read, write: if false;
+    }
+
+    // Users collection (PII isolated to owner or admin)
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().role == 'estate_manager'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidUserProfile(incoming())
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (isOwner(userId) && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'estateName', 'region', 'updatedAt']))
+        );
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+
+    // Estates collection
+    match /estates/{estateId} {
+      allow get: if isSignedIn() && isValidId(estateId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser()
+        && isValidId(estateId)
+        && isValidEstate(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(estateId)
+        && isValidEstate(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() ||
+          (existing().ownerId == request.auth.uid && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'code', 'region', 'totalHa', 'afdelingCount', 'blockCount', 'updatedAt']))
+        );
+      allow delete: if isVerifiedUser() && isValidId(estateId) && (existing().ownerId == request.auth.uid || isAdmin());
+
+      // Subcollection: Master Blocks
+      match /blocks/{blockId} {
+        allow get: if isSignedIn() && isValidId(estateId) && isValidId(blockId) && (isEstateOwner(estateId) || isAdmin());
+        allow list: if isSignedIn() && isValidId(estateId) && (resource.data.ownerId == request.auth.uid || isAdmin());
+        allow create: if isVerifiedUser()
+          && isValidId(estateId)
+          && isValidId(blockId)
+          && isValidMasterBlock(incoming(), estateId)
+          && incoming().ownerId == request.auth.uid
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && (isEstateOwner(estateId) || isAdmin());
+        allow update: if isVerifiedUser()
+          && isValidId(estateId)
+          && isValidId(blockId)
+          && isValidMasterBlock(incoming(), estateId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().estateId == existing().estateId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() ||
+            (isEstateOwner(estateId) && incoming().diff(existing()).affectedKeys().hasOnly(['code', 'afdeling', 'areaHa', 'plantingYear', 'palms', 'budgetTonHa', 'actualTonHa', 'bjr', 'updatedAt']))
+          );
+        allow delete: if isVerifiedUser() && isValidId(estateId) && isValidId(blockId) && (isEstateOwner(estateId) || isAdmin());
+      }
+
+      // Subcollection: Production Logs
+      match /productionLogs/{logId} {
+        allow get: if isSignedIn() && isValidId(estateId) && isValidId(logId) && (isEstateOwner(estateId) || isAdmin());
+        allow list: if isSignedIn() && isValidId(estateId) && (resource.data.ownerId == request.auth.uid || isAdmin());
+        allow create: if isVerifiedUser()
+          && isValidId(estateId)
+          && isValidId(logId)
+          && isValidProductionLog(incoming(), estateId)
+          && incoming().ownerId == request.auth.uid
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && (isEstateOwner(estateId) || isAdmin());
+        allow update: if isVerifiedUser()
+          && isValidId(estateId)
+          && isValidId(logId)
+          && isValidProductionLog(incoming(), estateId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().estateId == existing().estateId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() ||
+            (isEstateOwner(estateId) && incoming().diff(existing()).affectedKeys().hasOnly(['actualTon', 'budgetTon', 'bunches', 'hk', 'akp', 'restanTon', 'rainfallMm', 'updatedAt']))
+          );
+        allow delete: if isVerifiedUser() && isValidId(estateId) && isValidId(logId) && (isEstateOwner(estateId) || isAdmin());
+      }
+
+      // Subcollection: Fertilizer Logs
+      match /fertilizerLogs/{logId} {
+        allow get: if isSignedIn() && isValidId(estateId) && isValidId(logId) && (isEstateOwner(estateId) || isAdmin());
+        allow list: if isSignedIn() && isValidId(estateId) && (resource.data.ownerId == request.auth.uid || isAdmin());
+        allow create: if isVerifiedUser()
+          && isValidId(estateId)
+          && isValidId(logId)
+          && isValidFertilizerLog(incoming(), estateId)
+          && incoming().ownerId == request.auth.uid
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && (isEstateOwner(estateId) || isAdmin());
+        allow update: if isVerifiedUser()
+          && isValidId(estateId)
+          && isValidId(logId)
+          && isValidFertilizerLog(incoming(), estateId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().estateId == existing().estateId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() ||
+            (isEstateOwner(estateId) && incoming().diff(existing()).affectedKeys().hasOnly(['programTon', 'actualTon', 'rotation', 'status', 'updatedAt']))
+          );
+        allow delete: if isVerifiedUser() && isValidId(estateId) && isValidId(logId) && (isEstateOwner(estateId) || isAdmin());
+      }
+
+      // Subcollection: Work Plans (RKT / RKB / RKH) with Terminal State Lock
+      match /workPlans/{planId} {
+        allow get: if isSignedIn() && isValidId(estateId) && isValidId(planId) && (isEstateOwner(estateId) || isAdmin());
+        allow list: if isSignedIn() && isValidId(estateId) && (resource.data.ownerId == request.auth.uid || isAdmin());
+        allow create: if isVerifiedUser()
+          && isValidId(estateId)
+          && isValidId(planId)
+          && isValidWorkPlan(incoming(), estateId)
+          && incoming().ownerId == request.auth.uid
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && (isEstateOwner(estateId) || isAdmin());
+        allow update: if isVerifiedUser()
+          && isValidId(estateId)
+          && isValidId(planId)
+          && isValidWorkPlan(incoming(), estateId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().estateId == existing().estateId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() ||
+            (
+              isEstateOwner(estateId)
+              && existing().status != 'Selesai'
+              && incoming().diff(existing()).affectedKeys().hasOnly(['activity', 'targetVolume', 'actualVolume', 'budgetRp', 'actualRp', 'status', 'updatedAt'])
+            )
+          );
+        allow delete: if isVerifiedUser() && isValidId(estateId) && isValidId(planId) && (isEstateOwner(estateId) || isAdmin());
+      }
+
+      // Subcollection: Operational Logs (Pemeliharaan, Unit, Biaya, Absensi, Laporan)
+      match /operationalLogs/{logId} {
+        allow get: if isSignedIn() && isValidId(estateId) && isValidId(logId) && (isEstateOwner(estateId) || isAdmin());
+        allow list: if isSignedIn() && isValidId(estateId) && (resource.data.ownerId == request.auth.uid || isAdmin());
+        allow create: if isVerifiedUser()
+          && isValidId(estateId)
+          && isValidId(logId)
+          && isValidOperationalLog(incoming(), estateId)
+          && incoming().ownerId == request.auth.uid
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && (isEstateOwner(estateId) || isAdmin());
+        allow update: if isVerifiedUser()
+          && isValidId(estateId)
+          && isValidId(logId)
+          && isValidOperationalLog(incoming(), estateId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().estateId == existing().estateId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() ||
+            (isEstateOwner(estateId) && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'programValue', 'actualValue', 'costRp', 'status', 'notes', 'updatedAt']))
+          );
+        allow delete: if isVerifiedUser() && isValidId(estateId) && isValidId(logId) && (isEstateOwner(estateId) || isAdmin());
+      }
+
+      // Subcollection: Estate Members (PII isolated to estate owner or admin)
+      match /members/{memberId} {
+        allow get: if isSignedIn() && isValidId(estateId) && isValidId(memberId) && (isEstateOwner(estateId) || isAdmin());
+        allow list: if isSignedIn() && isValidId(estateId) && (resource.data.ownerId == request.auth.uid || isAdmin());
+        allow create: if isVerifiedUser()
+          && isValidId(estateId)
+          && isValidId(memberId)
+          && isValidEstateMember(incoming(), estateId)
+          && incoming().ownerId == request.auth.uid
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && (isEstateOwner(estateId) || isAdmin());
+        allow update: if isVerifiedUser()
+          && isValidId(estateId)
+          && isValidId(memberId)
+          && isValidEstateMember(incoming(), estateId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().estateId == existing().estateId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && (
+            isAdmin() ||
+            (isEstateOwner(estateId) && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'role', 'afdeling', 'active', 'updatedAt']))
+          );
+        allow delete: if isVerifiedUser() && isValidId(estateId) && isValidId(memberId) && (isEstateOwner(estateId) || isAdmin());
+      }
+    }
+  }
+}
